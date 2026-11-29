@@ -14,7 +14,7 @@ Na otázky odpovedá Claude Sonnet 5.5 (úsilie high) tam, kde je k dispozícii:
 
 - **Z tohto počítača, aj s hľadaním na webe:** `node pytia-server.js` a otvoriť http://localhost:8766. Odpovedá cez Claude Code na predplatnom, ktorým je prihlásený (`claude auth login`). Claude tu smie iba hľadať na webe a čítať stránky z domén vymenovaných v `pytia-server.js`. S `--wifi` knihu otvorí aj telefón v tej istej Wi-Fi.
 - **Ako artifact na claude.ai:** odpovedá Claude na účte toho, kto knihu číta; na web sa nepripája.
-- **Na GitHub Pages cez službu v cloude** (`cloud/`, Cloudflare Worker): verejná stránka nemá ako použiť predplatné, preto odpovedá cez Claude API, ktoré sa platí podľa spotreby. Kľúč drží služba, nie stránka. Adresa služby je v `pytia-config.js`; kým je prázdna, ostáva na verejnej stránke len vyhľadávanie v knihe.
+- **Na GitHub Pages cez službu v cloude** (`cloud/`, Cloudflare Worker) – pripravené, ale nenasadené a nepoužíva sa: verejná stránka nemá ako použiť predplatné, preto odpovedá cez Claude API, ktoré sa platí podľa spotreby. Kľúč drží služba, nie stránka. Adresa služby je v `pytia-config.js`; kým je prázdna, ostáva na verejnej stránke len vyhľadávanie v knihe.
 
 ### Služba v cloude
 
