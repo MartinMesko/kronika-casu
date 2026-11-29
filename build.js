@@ -37,4 +37,13 @@ fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify({
   background_color: '#120d09', theme_color: '#120d09',
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
 }, null, 1) + '\n');
+/* Pokyny pre Pýtiu v cloude: rovnaký text ako v knihe, s obsahom učebnice, uložený pri službe (cloud/prompt.js). */
+if (fs.existsSync(path.join(dir, 'cloud'))) {
+  const chapters = []; global.KNIHA = { add: c => chapters.push(c) };
+  for (const f of content) { try { require(path.join(dir, 'content', f)); } catch (e) { console.log('CHYBA', f, e.message); } }
+  const plain = s => String(s || '').replace(/\*\*|==|\*/g, '');
+  const outline = chapters.sort((a, b) => a.order - b.order).map((ch, i) => (i + 1) + '. ' + plain(ch.title) + ': ' + ch.blocks.filter(b => b.t === 'h2').map(b => plain(b.text)).join('; ')).join('\n');
+  const system = require(path.join(dir, 'pytia-pravidla.js'))(true, false, outline);
+  fs.writeFileSync(path.join(dir, 'cloud', 'prompt.js'), '/* Generuje build.js z pytia-pravidla.js a obsahu kapitol. Neupravuj ručne. */\nexport const SYSTEM = ' + JSON.stringify(system) + ';\n');
+}
 console.log('media:', Object.keys(media).length, 'videá:', Object.values(media).filter(m => m.vid).length, 'kapitoly:', content.length);

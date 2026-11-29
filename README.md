@@ -14,7 +14,20 @@ Na otázky odpovedá Claude Sonnet 5.5 (úsilie high) tam, kde je k dispozícii:
 
 - **Z tohto počítača, aj s hľadaním na webe:** `node pytia-server.js` a otvoriť http://localhost:8766. Odpovedá cez Claude Code na predplatnom, ktorým je prihlásený (`claude auth login`). Claude tu smie iba hľadať na webe a čítať stránky z domén vymenovaných v `pytia-server.js`. S `--wifi` knihu otvorí aj telefón v tej istej Wi-Fi.
 - **Ako artifact na claude.ai:** odpovedá Claude na účte toho, kto knihu číta; na web sa nepripája.
-- **Na GitHub Pages** umelá inteligencia nie je (verejná stránka nemá ako použiť predplatné) – ostáva vyhľadávanie v knihe.
+- **Na GitHub Pages cez službu v cloude** (`cloud/`, Cloudflare Worker): verejná stránka nemá ako použiť predplatné, preto odpovedá cez Claude API, ktoré sa platí podľa spotreby. Kľúč drží služba, nie stránka. Adresa služby je v `pytia-config.js`; kým je prázdna, ostáva na verejnej stránke len vyhľadávanie v knihe.
+
+### Služba v cloude
+
+```bash
+cd cloud
+npm install
+npx wrangler login                          # raz, prihlásenie do Cloudflare
+npx wrangler secret put ANTHROPIC_API_KEY   # kľúč z Claude Console (vkladá sa do terminálu, nie do súboru)
+npx wrangler secret put PYTIA_KOD           # rodinný kód; bez neho služba neodpovie
+npx wrangler deploy
+```
+
+Ochrana pred cudzím používaním: rodinný kód, odpovede len pre stránku `martinmesko.github.io`, obmedzená dĺžka otázok a odpovedí, najviac 3 hľadania na webe na otázku. Skutočný strop výdavkov nastavte v Claude Console (mesačný limit). Pokyny pre Claude generuje `node build.js` do `cloud/prompt.js`; po zmene kapitol treba službu nasadiť znova.
 
 ## Úpravy
 

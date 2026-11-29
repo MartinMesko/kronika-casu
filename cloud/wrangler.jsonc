@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker pre Pýtiu. Nasadenie: npx wrangler deploy (v priečinku cloud).
+  // Tajomstvá (nikdy nie v tomto súbore): npx wrangler secret put ANTHROPIC_API_KEY
+  //                                       npx wrangler secret put PYTIA_KOD
+  "name": "kronika-pytia",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "observability": { "enabled": true }
+}
