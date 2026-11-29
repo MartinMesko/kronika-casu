@@ -331,7 +331,7 @@
     ex.el.innerHTML = '<div class="pat"></div><div class="plate"><small>TÁTO KRONIKA PATRÍ</small><input id="meno" type="text" maxlength="24" autocomplete="off" aria-label="Tvoje meno" placeholder="tvoje meno"><p>budúcej víťazke dejepisnej olympiády</p><button class="btn" id="cont" hidden></button></div>';
     seq.push(ex);
     var tp = mkPage({ bare: true, cls: 'titlep' });
-    $('.page-in', tp.el).innerHTML = '<div class="tsub">Učebnica, ktorá ožíva</div>' + SEAL + '<h1>Kronika času</h1><div class="tsub">Pravek · Doba kovov · Starý Orient · Grécko</div><div class="tfor"></div><p>Dvanásť kapitol, živé obrazy, kartičky a skúšky na ceste k dejepisnej olympiáde.</p>';
+    $('.page-in', tp.el).innerHTML = '<div class="tsub">Učebnica, ktorá ožíva</div>' + SEAL + '<h1>Kronika času</h1><div class="tsub">Pravek · Doba kovov · Starý Orient · Grécko</div><div class="tfor"></div><p>Trinásť kapitol, živé obrazy, hry, kartičky a skúšky na ceste k dejepisnej olympiáde.</p>';
     seq.push(tp);
     var hw = mkPage({ title: 'Ako čítať kroniku' }), hf = $('.flow', hw.el);
     hf.innerHTML = '<h2 class="b-h2">Ako čítať túto kroniku</h2><div class="howto">' +
@@ -359,6 +359,8 @@
     rowTl.style.setProperty('--era', ERAS.final.color); tf.add(rowTl);
     var rowGl = el('button', 'toc-row', '<span class="n">A–Ž</span><span class="t">Register pojmov</span><span class="d"></span><span class="pg">000</span>');
     rowExam.style.setProperty('--era', ERAS.final.color); rowGl.style.setProperty('--era', ERAS.final.color); tf.add(rowExam); tf.add(rowGl);
+    var hasHub = chapters.some(function (ch) { return ch.blocks.some(function (b) { return b.t === 'games' && W.games; }); }), rowHry = null;
+    if (hasHub) { rowHry = el('button', 'toc-row', '<span class="n">♛</span><span class="t">Hry z Olympu</span><span class="d"></span><span class="pg">000</span>'); rowHry.style.setProperty('--era', ERAS.grecko.color); tf.add(rowHry); }
     tocPage = seq.length; seq = seq.concat(tf.done());
 
     function alignLeft(make) { if (!single && seq.length % 2 === 0) seq.push(make()); }
@@ -417,7 +419,8 @@
 
     /* numbers, toc */
     seq.forEach(function (pg, i) { pg.idx = i; var f = $('.folio', pg.el); if (f) f.textContent = i; });
-    tocRows.concat([rowTl, rowExam, rowGl]).forEach(function (row) { var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
+    if (rowHry) { for (var hi = 0; hi < seq.length; hi++) if ($('[data-hub]', seq[hi].el)) { rowHry.dataset.go = hi; break; } }
+    tocRows.concat([rowTl, rowExam, rowGl, rowHry]).forEach(function (row) { if (!row) return; var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
     measure.innerHTML = '';
 
     /* mount leaves */
@@ -561,7 +564,7 @@
     try { if (document.fullscreenElement) document.exitFullscreen(); else { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
   };
   document.addEventListener('keydown', function (e) {
-    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || scene.classList.contains('playing')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back(); }
     else if (e.key === 'Home') { go(0); } else if (e.key === 'o' || e.key === 'O') { go(tocPage); }
@@ -623,6 +626,11 @@
       if (n < 150) requestAnimationFrame(tick); else x.clearRect(0, 0, c.width, c.height);
     })();
   }
+
+  /* ───────── plugins ───────── */
+  var API = { K: K, $: $, $$: $$, el: el, esc: esc, fmt: fmt, plain: plain, shuffle: shuffle, store: store, Snd: Snd, W: W, shell: shell,
+    medalFor: medalFor, mediaBox: mediaBox, hydrate: hydrate, reduce: reduce, refresh: function () { activate(); }, go: function (p) { go(p); } };
+  (K.plugins || []).forEach(function (f) { try { f(API); } catch (e) { if (window.console) console.warn('plugin', e); } });
 
   /* ───────── boot ───────── */
   if (K.media.desk) { var d = $('#desk'); d.style.backgroundImage = 'url(' + K.media.desk.img + ')'; var im = new Image(); im.onload = function () { d.classList.add('on'); }; im.src = K.media.desk.img; }

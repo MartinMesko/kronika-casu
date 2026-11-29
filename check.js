@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, 'content'); const chapters = []; global.KNIHA = { add: c => chapters.push(c) };
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) { try { require(path.join(dir, f)); } catch (e) { console.log('CHYBA', f, e.message); } }
-const types = ['h2','p','terms','fact','note','list','dates','people','source','figure','remember','steps','order','match','cards','quiz'];
+const types = ['h2','p','terms','fact','note','list','dates','people','source','figure','remember','steps','order','match','cards','quiz','gods','games'];
 let bad = 0; const err = (c, m) => { bad++; console.log('!', c.id, m); };
 const wc = s => String(s || '').trim().split(/\s+/).length;
 for (const c of chapters) {
