@@ -283,11 +283,18 @@
       (ch.subtitle ? '<div class="op-sub">' + fmt(ch.subtitle) + '</div>' : '') + (ch.lead ? '<p class="op-lead">' + fmt(ch.lead) + '</p>' : '') + (ch.period ? '<span class="op-period">' + fmt(ch.period) + '</span>' : '')));
     out.push(op);
     var f = Flow(function () { return mkPage({ era: ch.era, ch: ci, title: ch.title }); });
-    ch.blocks.forEach(function (b) {
+    /* every block (data-b) and list item (data-i) is tagged with its index, so a search hit can be found on its page */
+    ch.blocks.forEach(function (b, bi) {
       try {
-        if (R[b.t]) f.add(R[b.t](b));
-        else if (S[b.t]) { if (b.items && b.items.length) f.addSplit(S[b.t](b)); }
-        else if (W[b.t]) f.full(W[b.t](b, ch));
+        if (R[b.t]) { var n = R[b.t](b); n.dataset.b = bi; f.add(n); }
+        else if (S[b.t]) {
+          if (!(b.items && b.items.length)) return;
+          var sp = S[b.t](b), wrap0 = sp.wrap, item0 = sp.item;
+          sp.wrap = function (c) { var r = wrap0(c); r[0].dataset.b = bi; return r; };
+          sp.item = function (it) { var e = item0(it); e.dataset.i = b.items.indexOf(it); return e; };
+          f.addSplit(sp);
+        }
+        else if (W[b.t]) { var wd = W[b.t](b, ch); wd.dataset.b = bi; f.full(wd); }
       } catch (e) { if (window.console) console.warn('blok', ch.id, b.t, e); }
     });
     return out.concat(f.done());
@@ -444,8 +451,11 @@
         t.onclick = function (e) { e.stopPropagation(); d.run(); }; host.appendChild(t);
       });
     }
-    fillTabs(tabsEl, hryDef ? tabDefs.concat([hryDef]) : tabDefs);
-    fillTabs(chipsEl, hryDef ? [hryDef].concat(tabDefs) : tabDefs); if (chipsEl) chipsEl._era = null;
+    var pytDef = K.pytia ? { label: '✦ Pýtia', cls: 'pyt', title: 'Opýtaj sa Pýtie', run: function () { Snd.tap(); K.pytia.open(); } } : null;
+    var extra = [hryDef, pytDef].filter(Boolean);
+    fillTabs(tabsEl, tabDefs.concat(extra));
+    /* phone strip: games pinned on the left, the guide pinned on the right, the eras scroll between them */
+    fillTabs(chipsEl, (hryDef ? [hryDef] : []).concat(tabDefs, pytDef ? [pytDef] : [])); if (chipsEl) chipsEl._era = null;
 
     /* ex libris wiring */
     var inp = $('#meno'), tfor = $('.tfor', tp.el);
@@ -653,7 +663,34 @@
 
   /* ───────── plugins ───────── */
   var API = { K: K, $: $, $$: $$, el: el, esc: esc, fmt: fmt, plain: plain, shuffle: shuffle, store: store, Snd: Snd, W: W, shell: shell,
-    medalFor: medalFor, mediaBox: mediaBox, hydrate: hydrate, reduce: reduce, refresh: function () { activate(); }, go: function (p) { go(p); } };
+    medalFor: medalFor, mediaBox: mediaBox, hydrate: hydrate, reduce: reduce, refresh: function () { activate(); }, go: function (p) { go(p); },
+    chapters: chapters, eras: ERAS, isSingle: function () { return single; }, locate: locate, show: showBlock };
+  /* where a block (and optionally one of its items) ended up after pagination: {page, el} or null */
+  function locate(ci, bi, ii) {
+    var ch = chapters[ci]; if (!ch || ch._start == null) return null;
+    if (bi == null || bi < 0) return { page: ch._start, el: null };
+    var first = null;
+    for (var p = ch._start; p < seq.length && seq[p].ch === ci; p++) {
+      var nodes = $$('[data-b="' + bi + '"]', seq[p].el);
+      for (var k = 0; k < nodes.length; k++) {
+        if (!first) first = { page: p, el: nodes[k] };
+        if (ii == null) return first;
+        var it = $('[data-i="' + ii + '"]', nodes[k]); if (it) return { page: p, el: it };
+      }
+    }
+    return first;
+  }
+  /* turn to that place and mark it for a moment */
+  function showBlock(ci, bi, ii) {
+    var loc = locate(ci, bi, ii); if (!loc) return null;
+    go(loc.page);
+    if (loc.el) setTimeout(function () {
+      var now = locate(ci, bi, ii); if (!now || !now.el) return; /* the book may have been re-paginated meanwhile */
+      now.el.classList.remove('found'); void now.el.offsetWidth; now.el.classList.add('found');
+      setTimeout(function () { now.el.classList.remove('found'); }, 4200);
+    }, 750);
+    return loc.page;
+  }
   (K.plugins || []).forEach(function (f) { try { f(API); } catch (e) { if (window.console) console.warn('plugin', e); } });
 
   /* ───────── boot ───────── */
