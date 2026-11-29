@@ -54,6 +54,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--paper);border-radius:0 5px 5px 0}
 .face.back{transform:rotateY(180deg);border-radius:5px 0 0 5px}
+/* WebKit on the iPhone (Safari and Chrome alike) lets the side of a leaf that faces away show through
+   mirrored: backface-visibility does not cover children drawn on their own layer. So that side is
+   switched off outright; the engine sets .sb ("show back") once a leaf has turned past edge-on. */
+.leaf.sb>.face.front,.leaf:not(.sb)>.face.back{visibility:hidden}
+.op-media,.op-veil,.op-text,.frame,.frame img,.frame video{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .face>.shade{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:30;
   background:linear-gradient(90deg,#000c 0%,#0006 30%,#0000 100%)}
 .face.back>.shade{background:linear-gradient(270deg,#000c 0%,#0006 30%,#0000 100%)}

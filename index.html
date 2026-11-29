@@ -69,6 +69,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--paper);border-radius:0 5px 5px 0}
 .face.back{transform:rotateY(180deg);border-radius:5px 0 0 5px}
+/* WebKit on the iPhone (Safari and Chrome alike) lets the side of a leaf that faces away show through
+   mirrored: backface-visibility does not cover children drawn on their own layer. So that side is
+   switched off outright; the engine sets .sb ("show back") once a leaf has turned past edge-on. */
+.leaf.sb>.face.front,.leaf:not(.sb)>.face.back{visibility:hidden}
+.op-media,.op-veil,.op-text,.frame,.frame img,.frame video{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .face>.shade{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:30;
   background:linear-gradient(90deg,#000c 0%,#0006 30%,#0000 100%)}
 .face.back>.shade{background:linear-gradient(270deg,#000c 0%,#0006 30%,#0000 100%)}
@@ -438,22 +443,22 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 </div>
 
 <script>window.KNIHA={chapters:[],media:{},add:function(c){this.chapters.push(c)}};</script>
-<script src="media.js?v=mx27gwim"></script>
-<script src="content/01-cas-a-dejiny.js?v=mx27gwim"></script>
-<script src="content/02-vyvoj-cloveka.js?v=mx27gwim"></script>
-<script src="content/03-lovci-a-zberaci.js?v=mx27gwim"></script>
-<script src="content/04-pastieri-a-rolnici.js?v=mx27gwim"></script>
-<script src="content/05-med-a-bronz.js?v=mx27gwim"></script>
-<script src="content/06-zelezo-a-kelti.js?v=mx27gwim"></script>
-<script src="content/07-mezopotamia.js?v=mx27gwim"></script>
-<script src="content/08-egypt.js?v=mx27gwim"></script>
-<script src="content/09-india-cina-azia.js?v=mx27gwim"></script>
-<script src="content/10-grecko-baji-a-povesti.js?v=mx27gwim"></script>
-<script src="content/10b-bohovia-z-olympu.js?v=mx27gwim"></script>
-<script src="content/11-davnoveke-grecko.js?v=mx27gwim"></script>
-<script src="content/12-klasicke-grecko.js?v=mx27gwim"></script>
-<script src="bohovia.js?v=mx27gwim"></script>
-<script src="games.js?v=mx27gwim"></script>
-<script src="engine.js?v=mx27gwim"></script>
+<script src="media.js?v=mx27vtss"></script>
+<script src="content/01-cas-a-dejiny.js?v=mx27vtss"></script>
+<script src="content/02-vyvoj-cloveka.js?v=mx27vtss"></script>
+<script src="content/03-lovci-a-zberaci.js?v=mx27vtss"></script>
+<script src="content/04-pastieri-a-rolnici.js?v=mx27vtss"></script>
+<script src="content/05-med-a-bronz.js?v=mx27vtss"></script>
+<script src="content/06-zelezo-a-kelti.js?v=mx27vtss"></script>
+<script src="content/07-mezopotamia.js?v=mx27vtss"></script>
+<script src="content/08-egypt.js?v=mx27vtss"></script>
+<script src="content/09-india-cina-azia.js?v=mx27vtss"></script>
+<script src="content/10-grecko-baji-a-povesti.js?v=mx27vtss"></script>
+<script src="content/10b-bohovia-z-olympu.js?v=mx27vtss"></script>
+<script src="content/11-davnoveke-grecko.js?v=mx27vtss"></script>
+<script src="content/12-klasicke-grecko.js?v=mx27vtss"></script>
+<script src="bohovia.js?v=mx27vtss"></script>
+<script src="games.js?v=mx27vtss"></script>
+<script src="engine.js?v=mx27vtss"></script>
 
 </html>
