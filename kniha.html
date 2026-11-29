@@ -323,8 +323,13 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 #tabs button.hry{background:linear-gradient(180deg,#f6e3a0,#c99a35);color:#2a1c08;font-size:.74em;padding:.42em 1em .9em;box-shadow:inset 0 -8px 8px -6px #6b4e1288,0 0 14px #ffd76a66;transform:translateY(.3em)}
 #tabs button.hry:hover{transform:translateY(0)}
 #book.closed #tabs,.single #tabs{display:none}
-/* on a wide screen the games live in the gold tab above the book; the bar button is for the phone, which has no tabs */
-#scene:not(.single) #bar #b-hry{display:none}
+/* phone: the same bookmarks as a strip above the page that can be swiped sideways; the gold games tab stays pinned on the left */
+#chips{display:none}
+.single #chips{position:relative;z-index:3;flex:none;display:flex;align-items:flex-end;gap:4px;height:44px;margin-bottom:-3px;padding:0 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;border:0;height:38px;padding:0 .95rem 3px;border-radius:.55rem .55rem 0 0;font-family:var(--f-caps);font-size:.78rem;letter-spacing:.08em;color:#fbf4df;white-space:nowrap;box-shadow:inset 0 -9px 8px -6px #0009;transform:translateY(7px);filter:brightness(.82);transition:transform .2s,filter .2s}
+#chips button.cur{transform:none;filter:none}
+#chips button.hry{position:sticky;left:0;z-index:1;background:linear-gradient(180deg,#f6e3a0,#c99a35);color:#2a1c08;font-size:.86rem;transform:translateY(2px);filter:none;box-shadow:inset 0 -9px 8px -6px #6b4e1299,4px 0 10px #000a}
 
 #bar{position:relative;z-index:5;flex:none;display:flex;align-items:center;justify-content:center;gap:.5rem;padding-block:.55rem .7rem;font-size:14px;color:#e8d9b6}
 #bar button{background:#2a1c11cc;border:1px solid #6b5230;color:#f0dfb4;border-radius:2rem;height:2.4rem;min-width:2.4rem;padding:0 .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-family:var(--f-caps);letter-spacing:.08em;font-size:.82rem;transition:background .15s,border-color .15s}
@@ -332,8 +337,6 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 #bar button:active{background:#3d2a18}
 #bar button:focus-visible,.page button:focus-visible,.zone:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #bar svg{width:1.05rem;height:1.05rem}
-#bar #b-hry{background:linear-gradient(180deg,#f1d98f,#c99a35);border-color:#f3e2b3;color:#2a1c08;box-shadow:0 0 14px #ffd76a55}
-#bar #b-hry[hidden]{display:none}
 .toc-row.hry .t{font-style:italic}.toc-row.hry .n{color:var(--gold-2)}
 #where{flex:0 1 26rem;min-width:0;text-align:center;display:grid;gap:.2rem}
 #where .t{font-family:var(--f-caps);letter-spacing:.1em;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -393,6 +396,7 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 <div id="scene" lang="sk">
   <div id="desk"></div>
   <canvas id="dust"></canvas>
+  <nav id="chips" aria-label="Záložky a hry"></nav>
   <div id="stage">
     <div id="shift">
       <div id="book" class="closed" aria-label="Kniha Kronika času">
@@ -408,7 +412,6 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
   </div>
   <nav id="bar" aria-label="Ovládanie knihy">
     <button id="b-toc" title="Obsah (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Obsah</span></button>
-    <button id="b-hry" hidden title="Hry z Olympu" aria-label="Hry z Olympu"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.500 2L5 13.500h5.500L9.500 22 19 9.500h-6z"/></svg><span class="lbl">Hry</span></button>
     <button id="b-prev" title="Späť (←)" aria-label="Predchádzajúca strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div id="where"><div class="t" id="w-t">Kronika času</div><div id="prog"><i></i></div></div>
     <button id="b-next" title="Ďalej (→)" aria-label="Ďalšia strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>

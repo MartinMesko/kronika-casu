@@ -26,7 +26,7 @@
 
   var chapters = K.chapters.slice().sort(function (a, b) { return a.order - b.order; });
   var scene = $('#scene'), stage = $('#stage'), shift = $('#shift'), book = $('#book'), leavesEl = $('#leaves'),
-    measure = $('#measure'), tabsEl = $('#tabs');
+    measure = $('#measure'), tabsEl = $('#tabs'), chipsEl = $('#chips');
   var seq = [], leaves = [], cur = 0, side = 'R', single = false, pw = 0, ph = 0, L = 0;
   var examPage = -1, tocPage = 4, flying = 0;
 
@@ -431,12 +431,21 @@
       fr.appendChild(seq[2 * i].el); fr.appendChild(el('div', 'shade')); bk.appendChild(seq[2 * i + 1].el); bk.appendChild(el('div', 'shade'));
       leaf.appendChild(fr); leaf.appendChild(bk); leavesEl.appendChild(leaf); leaves.push(leaf);
     }
-    /* tabs */
-    tabsEl.innerHTML = ''; var seenE = {};
-    chapters.forEach(function (ch) { if (seenE[ch.era]) return; seenE[ch.era] = 1; var t = el('button', '', esc(ERAS[ch.era].name)); t.style.background = ERAS[ch.era].color; t.dataset.era = ch.era; t.onclick = function (e) { e.stopPropagation(); go(ch._start); }; tabsEl.appendChild(t); });
-    var te = el('button', '', 'Skúška'); te.style.background = ERAS.final.color; te.dataset.era = 'final'; te.onclick = function (e) { e.stopPropagation(); go(examPage); }; tabsEl.appendChild(te);
-    /* gold tab that opens the games (registered by games.js) */
-    if (K.hry) { var th = el('button', 'hry', 'ϟ Hry'); th.title = 'Hry z Olympu'; th.onclick = function (e) { e.stopPropagation(); Snd.tap(); K.hry.open(); }; tabsEl.appendChild(th); }
+    /* tabs: above the open book on a wide screen (#tabs), and as a strip to swipe above the page on a phone (#chips).
+       The gold tab opens the games (registered by games.js). */
+    var tabDefs = [], seenE = {};
+    chapters.forEach(function (ch) { if (seenE[ch.era]) return; seenE[ch.era] = 1; tabDefs.push({ label: ERAS[ch.era].name, color: ERAS[ch.era].color, era: ch.era, run: function () { go(ch._start); } }); });
+    tabDefs.push({ label: 'Skúška', color: ERAS.final.color, era: 'final', run: function () { go(examPage); } });
+    var hryDef = K.hry ? { label: 'ϟ Hry', cls: 'hry', title: 'Hry z Olympu', run: function () { Snd.tap(); K.hry.open(); } } : null;
+    function fillTabs(host, defs) {
+      if (!host) return; host.innerHTML = '';
+      defs.forEach(function (d) {
+        var t = el('button', d.cls || '', esc(d.label)); if (d.color) t.style.background = d.color; if (d.era) t.dataset.era = d.era; if (d.title) t.title = d.title;
+        t.onclick = function (e) { e.stopPropagation(); d.run(); }; host.appendChild(t);
+      });
+    }
+    fillTabs(tabsEl, hryDef ? tabDefs.concat([hryDef]) : tabDefs);
+    fillTabs(chipsEl, hryDef ? [hryDef].concat(tabDefs) : tabDefs); if (chipsEl) chipsEl._era = null;
 
     /* ex libris wiring */
     var inp = $('#meno'), tfor = $('.tfor', tp.el);
@@ -528,6 +537,14 @@
     $('#prog i').style.width = (100 * cur / L).toFixed(1) + '%';
     var era = (pg.ch >= 0 || pg.era === 'final') ? pg.era : null;
     $$('button', tabsEl).forEach(function (b) { b.classList.toggle('cur', b.dataset.era === era); });
+    if (chipsEl) {
+      $$('button', chipsEl).forEach(function (b) {
+        var on = !!era && b.dataset.era === era; b.classList.toggle('cur', on);
+        /* keep the current tab in view when the reader moves into another era */
+        if (on && chipsEl._era !== era) { chipsEl._era = era; chipsEl.scrollLeft = Math.max(0, b.offsetLeft - (chipsEl.clientWidth - b.offsetWidth) / 2); }
+      });
+      if (!era && chipsEl._era) { chipsEl._era = null; chipsEl.scrollLeft = 0; }
+    }
     $('#b-prev').disabled = cur === 0; $('#b-next').disabled = cur === L && (!single || side === 'L');
   }
   function setPos(p, instant) {
