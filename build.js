@@ -1,0 +1,40 @@
+// Zostaví media.js, index.html (lokálne otvorenie) a kronika-casu.html (na publikovanie).
+const fs = require('fs'), path = require('path');
+const dir = __dirname;
+const media = {};
+for (const f of fs.existsSync(path.join(dir, 'img')) ? fs.readdirSync(path.join(dir, 'img')) : []) {
+  const m = f.match(/^(.+)\.(jpg|jpeg|webp|png)$/i); if (m) (media[m[1]] = media[m[1]] || {}).img = 'img/' + f;
+}
+for (const f of fs.existsSync(path.join(dir, 'vid')) ? fs.readdirSync(path.join(dir, 'vid')) : []) {
+  const m = f.match(/^(.+)\.mp4$/i); if (m && media[m[1]]) media[m[1]].vid = 'vid/' + f;
+}
+fs.writeFileSync(path.join(dir, 'media.js'), 'KNIHA.media=' + JSON.stringify(media) + ';\n');
+const content = fs.readdirSync(path.join(dir, 'content')).filter(f => f.endsWith('.js')).sort();
+const tags = content.map(f => '<script src="content/' + f + '"></script>').join('\n');
+const frag = fs.readFileSync(path.join(dir, 'kniha.html'), 'utf8').replace('<!--CONTENT-->', tags);
+fs.writeFileSync(path.join(dir, 'kronika-casu.html'), frag);
+const v = Date.now().toString(36);
+const local = frag.replace(/(<script src="[^"]+\.js)"/g, '$1?v=' + v + '"');
+const head = [
+  '<!doctype html>', '<html lang="sk">', '<meta charset="utf-8">',
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+  '<meta name="description" content="Kronika času – interaktívna učebnica dejepisu: pravek a starovek.">',
+  '<meta name="robots" content="noindex">',
+  '<meta name="theme-color" content="#120d09">',
+  '<meta name="mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+  '<meta name="apple-mobile-web-app-title" content="Kronika času">',
+  '<link rel="manifest" href="manifest.webmanifest">',
+  '<link rel="apple-touch-icon" href="icon-180.png">',
+  '<link rel="icon" type="image/png" href="icon-192.png">',
+  // the book is one fixed screen: no page scroll, no rubber-banding, no pull-to-refresh
+  '<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#120d09}body{position:fixed;inset:0;width:100%}img{max-width:100%}[hidden]{display:none!important}</style>'
+].join('\n');
+fs.writeFileSync(path.join(dir, 'index.html'), head + '\n' + local + '\n</html>\n');
+fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify({
+  name: 'Kronika času', short_name: 'Kronika', lang: 'sk', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
+  background_color: '#120d09', theme_color: '#120d09',
+  icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
+}, null, 1) + '\n');
+console.log('media:', Object.keys(media).length, 'videá:', Object.values(media).filter(m => m.vid).length, 'kapitoly:', content.length);
