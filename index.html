@@ -335,7 +335,11 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 #tabs{position:absolute;right:4%;bottom:100%;display:flex;gap:.3em;transform:translateZ(-1px);font-size:var(--fs)}
 #tabs button{border:0;font-family:var(--f-caps);font-size:.66em;letter-spacing:.1em;color:#fbf4df;padding:.42em .7em .9em;border-radius:.4em .4em 0 0;transform:translateY(.55em);transition:transform .2s;box-shadow:inset 0 -8px 8px -6px #0008}
 #tabs button:hover,#tabs button.cur{transform:translateY(.12em)}
+#tabs button.hry{background:linear-gradient(180deg,#f6e3a0,#c99a35);color:#2a1c08;font-size:.74em;padding:.42em 1em .9em;box-shadow:inset 0 -8px 8px -6px #6b4e1288,0 0 14px #ffd76a66;transform:translateY(.3em)}
+#tabs button.hry:hover{transform:translateY(0)}
 #book.closed #tabs,.single #tabs{display:none}
+/* on a wide screen the games live in the gold tab above the book; the bar button is for the phone, which has no tabs */
+#scene:not(.single) #bar #b-hry{display:none}
 
 #bar{position:relative;z-index:5;flex:none;display:flex;align-items:center;justify-content:center;gap:.5rem;padding-block:.55rem .7rem;font-size:14px;color:#e8d9b6}
 #bar button{background:#2a1c11cc;border:1px solid #6b5230;color:#f0dfb4;border-radius:2rem;height:2.4rem;min-width:2.4rem;padding:0 .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-family:var(--f-caps);letter-spacing:.08em;font-size:.82rem;transition:background .15s,border-color .15s}
@@ -431,22 +435,22 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 </div>
 
 <script>window.KNIHA={chapters:[],media:{},add:function(c){this.chapters.push(c)}};</script>
-<script src="media.js?v=mx277w7b"></script>
-<script src="content/01-cas-a-dejiny.js?v=mx277w7b"></script>
-<script src="content/02-vyvoj-cloveka.js?v=mx277w7b"></script>
-<script src="content/03-lovci-a-zberaci.js?v=mx277w7b"></script>
-<script src="content/04-pastieri-a-rolnici.js?v=mx277w7b"></script>
-<script src="content/05-med-a-bronz.js?v=mx277w7b"></script>
-<script src="content/06-zelezo-a-kelti.js?v=mx277w7b"></script>
-<script src="content/07-mezopotamia.js?v=mx277w7b"></script>
-<script src="content/08-egypt.js?v=mx277w7b"></script>
-<script src="content/09-india-cina-azia.js?v=mx277w7b"></script>
-<script src="content/10-grecko-baji-a-povesti.js?v=mx277w7b"></script>
-<script src="content/10b-bohovia-z-olympu.js?v=mx277w7b"></script>
-<script src="content/11-davnoveke-grecko.js?v=mx277w7b"></script>
-<script src="content/12-klasicke-grecko.js?v=mx277w7b"></script>
-<script src="bohovia.js?v=mx277w7b"></script>
-<script src="games.js?v=mx277w7b"></script>
-<script src="engine.js?v=mx277w7b"></script>
+<script src="media.js?v=mx27ch2n"></script>
+<script src="content/01-cas-a-dejiny.js?v=mx27ch2n"></script>
+<script src="content/02-vyvoj-cloveka.js?v=mx27ch2n"></script>
+<script src="content/03-lovci-a-zberaci.js?v=mx27ch2n"></script>
+<script src="content/04-pastieri-a-rolnici.js?v=mx27ch2n"></script>
+<script src="content/05-med-a-bronz.js?v=mx27ch2n"></script>
+<script src="content/06-zelezo-a-kelti.js?v=mx27ch2n"></script>
+<script src="content/07-mezopotamia.js?v=mx27ch2n"></script>
+<script src="content/08-egypt.js?v=mx27ch2n"></script>
+<script src="content/09-india-cina-azia.js?v=mx27ch2n"></script>
+<script src="content/10-grecko-baji-a-povesti.js?v=mx27ch2n"></script>
+<script src="content/10b-bohovia-z-olympu.js?v=mx27ch2n"></script>
+<script src="content/11-davnoveke-grecko.js?v=mx27ch2n"></script>
+<script src="content/12-klasicke-grecko.js?v=mx27ch2n"></script>
+<script src="bohovia.js?v=mx27ch2n"></script>
+<script src="games.js?v=mx27ch2n"></script>
+<script src="engine.js?v=mx27ch2n"></script>
 
 </html>

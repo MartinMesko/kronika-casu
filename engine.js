@@ -435,6 +435,8 @@
     tabsEl.innerHTML = ''; var seenE = {};
     chapters.forEach(function (ch) { if (seenE[ch.era]) return; seenE[ch.era] = 1; var t = el('button', '', esc(ERAS[ch.era].name)); t.style.background = ERAS[ch.era].color; t.dataset.era = ch.era; t.onclick = function (e) { e.stopPropagation(); go(ch._start); }; tabsEl.appendChild(t); });
     var te = el('button', '', 'Skúška'); te.style.background = ERAS.final.color; te.dataset.era = 'final'; te.onclick = function (e) { e.stopPropagation(); go(examPage); }; tabsEl.appendChild(te);
+    /* gold tab that opens the games (registered by games.js) */
+    if (K.hry) { var th = el('button', 'hry', 'ϟ Hry'); th.title = 'Hry z Olympu'; th.onclick = function (e) { e.stopPropagation(); Snd.tap(); K.hry.open(); }; tabsEl.appendChild(th); }
 
     /* ex libris wiring */
     var inp = $('#meno'), tfor = $('.tfor', tp.el);
