@@ -348,10 +348,13 @@
     var tocRows = [], tf = Flow(function () { return mkPage({ title: 'Obsah' }); });
     tf.add(el('h2', 'b-h2', 'Obsah'));
     var lastEra = null;
+    var rowHry = null;
     chapters.forEach(function (ch, i) {
       if (ch.era !== lastEra) { var e = el('div', 'toc-era', esc(ERAS[ch.era].name)); e.style.setProperty('--era', ERAS[ch.era].color); tf.add(e); lastEra = ch.era; }
       var row = el('button', 'toc-row', '<span class="n">' + (ROMAN[i + 1] || i + 1) + '</span><span class="t">' + fmt(ch.title) + '</span><span class="d"></span><span class="lv" data-ch="' + esc(ch.id) + '"></span><span class="pg">000</span>');
       row.style.setProperty('--era', ERAS[ch.era].color); tf.add(row); tocRows.push(row);
+      /* the games get their own row right under their chapter, so they are easy to find */
+      if (W.games && !rowHry && ch.blocks.some(function (b) { return b.t === 'games'; })) { rowHry = el('button', 'toc-row hry', '<span class="n">ϟ</span><span class="t">Hry z Olympu – 4 hry</span><span class="d"></span><span class="pg">000</span>'); rowHry.style.setProperty('--era', ERAS[ch.era].color); tf.add(rowHry); }
     });
     var eF = el('div', 'toc-era', 'Na záver'); eF.style.setProperty('--era', ERAS.final.color); tf.add(eF);
     var rowExam = el('button', 'toc-row', '<span class="n">★</span><span class="t">Veľká skúška olympionika</span><span class="d"></span><span class="lv" data-ch="exam"></span><span class="pg">000</span>');
@@ -359,8 +362,6 @@
     rowTl.style.setProperty('--era', ERAS.final.color); tf.add(rowTl);
     var rowGl = el('button', 'toc-row', '<span class="n">A–Ž</span><span class="t">Register pojmov</span><span class="d"></span><span class="pg">000</span>');
     rowExam.style.setProperty('--era', ERAS.final.color); rowGl.style.setProperty('--era', ERAS.final.color); tf.add(rowExam); tf.add(rowGl);
-    var hasHub = chapters.some(function (ch) { return ch.blocks.some(function (b) { return b.t === 'games' && W.games; }); }), rowHry = null;
-    if (hasHub) { rowHry = el('button', 'toc-row', '<span class="n">♛</span><span class="t">Hry z Olympu</span><span class="d"></span><span class="pg">000</span>'); rowHry.style.setProperty('--era', ERAS.grecko.color); tf.add(rowHry); }
     tocPage = seq.length; seq = seq.concat(tf.done());
 
     function alignLeft(make) { if (!single && seq.length % 2 === 0) seq.push(make()); }

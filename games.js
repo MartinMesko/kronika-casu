@@ -452,6 +452,9 @@
       show(); return {};
     }
 
+    /* tlačidlo „Hry“ v spodnej lište knihy: hry sú dostupné z ktorejkoľvek strany */
+    var barBt = $('#b-hry'); if (barBt) { barBt.hidden = false; barBt.onclick = function () { Snd.tap(); open(); }; }
+
     K.hry = { open: open, close: close, play: play };
   });
 })();
