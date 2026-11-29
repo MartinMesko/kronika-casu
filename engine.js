@@ -30,27 +30,10 @@
   var seq = [], leaves = [], cur = 0, side = 'R', single = false, pw = 0, ph = 0, L = 0;
   var examPage = -1, tocPage = 4, flying = 0;
 
-  /* ───────── sound ───────── */
-  var Snd = {
-    on: store.get('snd', true), ctx: null,
-    ac: function () { if (!this.on) return null; try { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; } catch (e) { return null; } },
-    flip: function () {
-      var c = this.ac(); if (!c) return; var n = Math.floor(c.sampleRate * 0.32), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) { var t = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * t), 2) * (0.6 + 0.4 * Math.sin(t * 40)); }
-      var s = c.createBufferSource(); s.buffer = buf; var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.8;
-      f.frequency.setValueAtTime(2600, c.currentTime); f.frequency.exponentialRampToValueAtTime(700, c.currentTime + 0.3);
-      var g = c.createGain(); g.gain.value = 0.16; s.connect(f); f.connect(g); g.connect(c.destination); s.start();
-    },
-    tone: function (fr, at, dur, type, vol) {
-      var c = this.ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = fr;
-      var t = c.currentTime + at; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || 0.12, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
-    },
-    ok: function () { this.tone(660, 0, 0.18, 'triangle'); this.tone(990, 0.09, 0.3, 'triangle'); },
-    bad: function () { this.tone(196, 0, 0.22, 'sawtooth', 0.06); this.tone(147, 0.1, 0.3, 'sawtooth', 0.06); },
-    tap: function () { this.tone(520, 0, 0.06, 'sine', 0.05); },
-    fanfare: function () { var a = [523, 659, 784, 1047]; for (var i = 0; i < a.length; i++) this.tone(a[i], i * 0.13, 0.5, 'triangle', 0.11); }
-  };
+  /* Kniha je tichá: žiadne zvuky. Snd ostáva ako prázdna náhrada, aby volania v knihe a v doplnkoch
+     (games.js, pytia.js) nič nerobili a nebolo ich treba prepisovať. */
+  var noop = function () { };
+  var Snd = { on: false, flip: noop, tone: noop, ok: noop, bad: noop, tap: noop, fanfare: noop };
 
   /* ───────── media ───────── */
   function mediaBox(id, cls, alt) {
@@ -591,8 +574,6 @@
   $('#b-next').onclick = next; $('#b-prev').onclick = back;
   $('#b-toc').onclick = function () { go(single ? tocPage : tocPage); };
   book.addEventListener('click', function (e) { if (cur === 0) { swiped = Date.now(); next(); } else if (cur === L && !e.target.closest('button')) { swiped = Date.now(); back(); } });
-  function sndIcon() { $('#b-snd').style.opacity = Snd.on ? 1 : 0.45; var w = $('#b-snd .wv'); if (w) w.style.display = Snd.on ? '' : 'none'; }
-  $('#b-snd').onclick = function () { Snd.on = !Snd.on; store.set('snd', Snd.on); sndIcon(); if (Snd.on) Snd.ok(); }; sndIcon();
   if (!document.documentElement.requestFullscreen) $('#b-full').hidden = true;
   $('#b-full').onclick = function () {
     try { if (document.fullscreenElement) document.exitFullscreen(); else { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
