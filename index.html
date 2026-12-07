@@ -190,6 +190,21 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 .op-title{font-family:var(--f-display);font-weight:400;font-size:2.5em;line-height:1.02;margin:.14em 0 .12em;text-wrap:balance;text-shadow:0 2px 14px #000a}
 .op-sub{font-family:var(--f-caps);letter-spacing:.12em;font-size:.86em;color:#e9d9b0}
 .op-lead{font-style:italic;font-size:1.02em;margin:.7em 0 0;color:#eadfc6;text-wrap:pretty;max-width:34em}
+.op-olymp{margin-top:.75em;font-family:var(--f-caps);letter-spacing:.08em;font-size:.72em;color:#f3e2b3}
+.op-okruhy{list-style:none;margin:.7em 0 0;padding:0;display:grid;gap:.35em;font-size:.96em;color:#f1e6cf}
+.op-okruhy li{padding-left:1.1em;position:relative;line-height:1.3}
+.op-okruhy li::before{content:"★";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.15em}
+.op-okruhy b{font-weight:500;color:#ffe6a6}
+.op-okruhy i{font-family:var(--f-caps);font-style:normal;font-size:.78em;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+.exam{height:100%}
+.ex-modes{display:grid;gap:.6em}
+.ex-mode{position:relative;display:grid;gap:.15em;text-align:left;background:#fffaf0aa;border:1.5px solid var(--rule);border-left:.4em solid var(--era);border-radius:.5em;padding:.7em 5.4em .7em .9em;color:var(--ink);transition:transform .12s,border-color .12s}
+.ex-mode b{font-family:var(--f-display);font-weight:400;font-size:1.25em;line-height:1.15;color:var(--era)}
+.ex-mode small{font-size:.86em;color:var(--ink-soft);line-height:1.3}
+.ex-mode:active{transform:scale(.99)}
+@media (hover:hover){.ex-mode:hover{border-color:var(--era);transform:translateX(3px)}}
+.ex-best{position:absolute;right:.7em;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--f-caps);font-size:.68em;letter-spacing:.06em;padding:.25em .7em;border-radius:2em;color:#2a1c08;background:#e9e2cf;white-space:nowrap}
+.ex-best.g{background:#f1d98f}.ex-best.s{background:#d5dae0}.ex-best.b{background:#e0a878}
 .op-period{display:inline-block;margin-top:.9em;border:1px solid var(--gold);color:var(--gold);padding:.14em .8em;border-radius:2em;font-family:var(--f-caps);font-size:.76em;letter-spacing:.1em}
 .page.on .op-text>*{animation:rise .9s both}
 .page.on .op-text>*:nth-child(2){animation-delay:.12s}.page.on .op-text>*:nth-child(3){animation-delay:.22s}
@@ -442,25 +457,26 @@ mark{background:#f1d36a99;color:inherit;padding:0 .12em;border-radius:2px}
 </div>
 
 <script>window.KNIHA={chapters:[],media:{},add:function(c){this.chapters.push(c)}};</script>
-<script src="media.js?v=mx2a8si5"></script>
-<script src="content/01-cas-a-dejiny.js?v=mx2a8si5"></script>
-<script src="content/02-vyvoj-cloveka.js?v=mx2a8si5"></script>
-<script src="content/03-lovci-a-zberaci.js?v=mx2a8si5"></script>
-<script src="content/04-pastieri-a-rolnici.js?v=mx2a8si5"></script>
-<script src="content/05-med-a-bronz.js?v=mx2a8si5"></script>
-<script src="content/06-zelezo-a-kelti.js?v=mx2a8si5"></script>
-<script src="content/07-mezopotamia.js?v=mx2a8si5"></script>
-<script src="content/08-egypt.js?v=mx2a8si5"></script>
-<script src="content/09-india-cina-azia.js?v=mx2a8si5"></script>
-<script src="content/10-grecko-baji-a-povesti.js?v=mx2a8si5"></script>
-<script src="content/10b-bohovia-z-olympu.js?v=mx2a8si5"></script>
-<script src="content/11-davnoveke-grecko.js?v=mx2a8si5"></script>
-<script src="content/12-klasicke-grecko.js?v=mx2a8si5"></script>
-<script src="bohovia.js?v=mx2a8si5"></script>
-<script src="games.js?v=mx2a8si5"></script>
-<script src="pytia-pravidla.js?v=mx2a8si5"></script>
-<script src="pytia-config.js?v=mx2a8si5"></script>
-<script src="pytia.js?v=mx2a8si5"></script>
-<script src="engine.js?v=mx2a8si5"></script>
+<script src="media.js?v=mxd9dhcv"></script>
+<script src="content/01-cas-a-dejiny.js?v=mxd9dhcv"></script>
+<script src="content/02-vyvoj-cloveka.js?v=mxd9dhcv"></script>
+<script src="content/03-lovci-a-zberaci.js?v=mxd9dhcv"></script>
+<script src="content/04-pastieri-a-rolnici.js?v=mxd9dhcv"></script>
+<script src="content/05-med-a-bronz.js?v=mxd9dhcv"></script>
+<script src="content/06-zelezo-a-kelti.js?v=mxd9dhcv"></script>
+<script src="content/07-mezopotamia.js?v=mxd9dhcv"></script>
+<script src="content/08-egypt.js?v=mxd9dhcv"></script>
+<script src="content/09-india-cina-azia.js?v=mxd9dhcv"></script>
+<script src="content/10-grecko-baji-a-povesti.js?v=mxd9dhcv"></script>
+<script src="content/10b-bohovia-z-olympu.js?v=mxd9dhcv"></script>
+<script src="content/11-davnoveke-grecko.js?v=mxd9dhcv"></script>
+<script src="content/12-klasicke-grecko.js?v=mxd9dhcv"></script>
+<script src="olympiada.js?v=mxd9dhcv"></script>
+<script src="bohovia.js?v=mxd9dhcv"></script>
+<script src="games.js?v=mxd9dhcv"></script>
+<script src="pytia-pravidla.js?v=mxd9dhcv"></script>
+<script src="pytia-config.js?v=mxd9dhcv"></script>
+<script src="pytia.js?v=mxd9dhcv"></script>
+<script src="engine.js?v=mxd9dhcv"></script>
 
 </html>

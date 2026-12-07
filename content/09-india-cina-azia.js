@@ -179,11 +179,11 @@ KNIHA.add({
       {"q": "Kto bol Čchin Š’-chuang-ti?", "options": ["indický mudrc", "benátsky kupec", "prvý čínsky cisár", "arabský cestovateľ"], "answer": 2, "why": "Čchin Š’-chuang-ti zjednotil Čínu a stal sa jej prvým cisárom."},
       {"q": "Čo z tohto NEPATRÍ medzi čínske objavy?", "options": ["pušný prach", "kompas", "výroba hodvábu", "joga"], "answer": 3, "why": "Kolískou jogy je India. Pušný prach, kompas aj hodváb pochádzajú z Číny."},
       {"q": "Kto stál v starovekej Indii mimo štyroch tried?", "options": ["páriovia", "kňazi", "bojovníci", "remeselníci"], "answer": 0, "why": "Páriov ostatní pokladali za nečistých; do žiadnej zo štyroch tried nepatrili."},
-      {"q": "Čo tvorí hranicu medzi Áziou a Afrikou?", "options": ["Beringov prieliv", "Suezský prieplav", "pohorie Ural", "Bospor"], "answer": 1, "why": "Áziu a Afriku oddeľuje Suezský prieplav. Beringov prieliv delí Áziu od Ameriky, Ural od Európy."},
-      {"q": "Ktorý polostrov je najväčší na Zemi?", "options": ["Kamčatka", "Malá Ázia", "Predná India", "Arabský polostrov"], "answer": 3, "why": "Arabský polostrov je najväčší polostrov na Zemi."},
-      {"q": "Ktoré tvrdenie o Ázii NEPLATÍ?", "options": ["Takmer celá leží na západnej pologuli.", "Je to najväčší svetadiel.", "S Európou tvorí kontinent Eurázia.", "Obmývajú ju tri oceány."], "answer": 0, "why": "Takmer celá Ázia leží na východnej pologuli, nie na západnej."},
-      {"q": "Pri ktorom poludníku približne prebieha dátumová hranica?", "options": ["0°", "90°", "180°", "360°"], "answer": 2, "why": "Dátumová hranica je myslená čiara približne na poludníku 180° zemepisnej dĺžky."},
-      {"q": "Ktorý cestovateľ spoznával Áziu v 14. storočí?", "options": ["Marco Polo", "Ibn Battúta", "Vasco da Gama", "Fernão de Magalhães"], "answer": 1, "why": "Marco Polo cestoval v 13. storočí, Ibn Battúta v 14., Vasco da Gama v 15. a Magalhães v 16. storočí."}
+      {"nad": true, "q": "Čo tvorí hranicu medzi Áziou a Afrikou?", "options": ["Beringov prieliv", "Suezský prieplav", "pohorie Ural", "Bospor"], "answer": 1, "why": "Áziu a Afriku oddeľuje Suezský prieplav. Beringov prieliv delí Áziu od Ameriky, Ural od Európy."},
+      {"nad": true, "q": "Ktorý polostrov je najväčší na Zemi?", "options": ["Kamčatka", "Malá Ázia", "Predná India", "Arabský polostrov"], "answer": 3, "why": "Arabský polostrov je najväčší polostrov na Zemi."},
+      {"nad": true, "q": "Ktoré tvrdenie o Ázii NEPLATÍ?", "options": ["Takmer celá leží na západnej pologuli.", "Je to najväčší svetadiel.", "S Európou tvorí kontinent Eurázia.", "Obmývajú ju tri oceány."], "answer": 0, "why": "Takmer celá Ázia leží na východnej pologuli, nie na západnej."},
+      {"nad": true, "q": "Pri ktorom poludníku približne prebieha dátumová hranica?", "options": ["0°", "90°", "180°", "360°"], "answer": 2, "why": "Dátumová hranica je myslená čiara približne na poludníku 180° zemepisnej dĺžky."},
+      {"nad": true, "q": "Ktorý cestovateľ spoznával Áziu v 14. storočí?", "options": ["Marco Polo", "Ibn Battúta", "Vasco da Gama", "Fernão de Magalhães"], "answer": 1, "why": "Marco Polo cestoval v 13. storočí, Ibn Battúta v 14., Vasco da Gama v 15. a Magalhães v 16. storočí."}
     ]}
   ],
   "art": [

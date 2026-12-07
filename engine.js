@@ -120,6 +120,7 @@
       body.innerHTML = '<div class="result"><div class="medal ' + m[0] + '">' + m[1] + '</div><div class="big">' + score + ' / ' + items.length + '</div>' +
         '<div>' + (pct >= 90 ? 'Výborne! Toto učivo ovládaš ako olympionička.' : pct >= 70 ? 'Veľmi dobre. Ešte pár detailov a je to zlato.' : pct >= 50 ? 'Dobrý základ. Prelistuj si kapitolu a skús to znova.' : 'Nevadí, každý šampión začínal tréningom. Vráť sa ku kapitole a skús znova.') + '</div>' +
         '<div class="sub">Tvoj rekord: ' + best + ' %</div></div>';
+      if (o.back) { var bb = el('button', 'btn ghost', 'Iný okruh'); bb.onclick = function () { o.back(); }; $('.result', body).appendChild(bb); }
       next.textContent = 'Skús znova'; next.disabled = false; drawDots(); updateLaurels();
       if (pct >= 70) { Snd.fanfare(); confetti(); }
     }
@@ -259,11 +260,18 @@
     function done() { if (pg) pg.el.remove(); return out; }
     return { add: add, addSplit: addSplit, full: full, done: done, brk: function () { flow = null; } };
   }
+  /* okruh olympiády a strany učebnice, ku ktorým kapitola patrí (olympiada.js) */
+  function olympLine(ch) {
+    var OL = K.olympiada; if (!OL) return '';
+    var o = OL.okruhy.filter(function (x) { return x.kapitoly.indexOf(ch.id) >= 0; })[0]; if (!o) return '';
+    var pg = OL.ucebnica && OL.ucebnica[ch.id];
+    return '<div class="op-olymp">★ Olympiáda: ' + esc(o.nazov) + (pg ? ' · učebnica ' + esc(pg) : '') + '</div>';
+  }
   function chapterPages(ch, ci) {
     var out = [], op = mkPage({ era: ch.era, ch: ci, title: ch.title, bare: true, cls: 'opener' }), pin = $('.page-in', op.el);
     pin.appendChild(mediaBox(ch.opener, 'op-media', ch.title)); pin.appendChild(el('div', 'op-veil'));
     pin.appendChild(el('div', 'op-text', '<div class="op-num">KAPITOLA ' + (ROMAN[ci + 1] || ci + 1) + ' · ' + esc(ERAS[ch.era].name.toUpperCase()) + '</div><h2 class="op-title">' + fmt(ch.title) + '</h2>' +
-      (ch.subtitle ? '<div class="op-sub">' + fmt(ch.subtitle) + '</div>' : '') + (ch.lead ? '<p class="op-lead">' + fmt(ch.lead) + '</p>' : '') + (ch.period ? '<span class="op-period">' + fmt(ch.period) + '</span>' : '')));
+      (ch.subtitle ? '<div class="op-sub">' + fmt(ch.subtitle) + '</div>' : '') + (ch.lead ? '<p class="op-lead">' + fmt(ch.lead) + '</p>' : '') + (ch.period ? '<span class="op-period">' + fmt(ch.period) + '</span>' : '') + olympLine(ch)));
     out.push(op);
     var f = Flow(function () { return mkPage({ era: ch.era, ch: ci, title: ch.title }); });
     /* every block (data-b) and list item (data-i) is tagged with its index, so a search hit can be found on its page */
@@ -347,7 +355,7 @@
       if (W.games && !rowHry && ch.blocks.some(function (b) { return b.t === 'games'; })) { rowHry = el('button', 'toc-row hry', '<span class="n">ϟ</span><span class="t">Hry z Olympu – 4 hry</span><span class="d"></span><span class="pg">000</span>'); rowHry.style.setProperty('--era', ERAS[ch.era].color); tf.add(rowHry); }
     });
     var eF = el('div', 'toc-era', 'Na záver'); eF.style.setProperty('--era', ERAS.final.color); tf.add(eF);
-    var rowExam = el('button', 'toc-row', '<span class="n">★</span><span class="t">Veľká skúška olympionika</span><span class="d"></span><span class="lv" data-ch="exam"></span><span class="pg">000</span>');
+    var rowExam = el('button', 'toc-row', '<span class="n">★</span><span class="t">Veľká skúška olympionika</span><span class="d"></span><span class="lv" data-ch="exam:okres"></span><span class="pg">000</span>');
     var rowTl = el('button', 'toc-row', '<span class="n">≈</span><span class="t">Rieka času – všetky letopočty</span><span class="d"></span><span class="pg">000</span>');
     rowTl.style.setProperty('--era', ERAS.final.color); tf.add(rowTl);
     var rowGl = el('button', 'toc-row', '<span class="n">A–Ž</span><span class="t">Register pojmov</span><span class="d"></span><span class="pg">000</span>');
@@ -380,13 +388,39 @@
 
     /* exam */
     alignLeft(function () { var m = mkPage({ era: 'final', title: '' }); $('.flow', m.el).innerHTML = '<div class="motto"><div><blockquote>Citius, altius, fortius<cite>OLYMPIJSKÉ HESLO</cite></blockquote><p>Rýchlejšie, vyššie, silnejšie. Pripravená na veľkú skúšku?</p></div></div>'; return m; });
+    var OL = K.olympiada || null, okruhy = OL ? OL.okruhy : [];
     var eo = mkPage({ era: 'final', bare: true, cls: 'opener', title: 'Veľká skúška' }), ein = $('.page-in', eo.el);
     ein.appendChild(mediaBox('final-0', 'op-media', 'Olympia')); ein.appendChild(el('div', 'op-veil'));
-    ein.appendChild(el('div', 'op-text', '<div class="op-num">ZÁVER · SKÚŠKA</div><h2 class="op-title">Veľká skúška olympionika</h2><div class="op-sub">15 náhodných otázok z celej kroniky</div><p class="op-lead">Každý pokus je iný. Za 90 % a viac získaš zlatú medailu, za 70 % striebornú, za 50 % bronzovú.</p>'));
+    ein.appendChild(el('div', 'op-text', '<div class="op-num">' + (OL ? esc(OL.kolo.toUpperCase()) : 'ZÁVER · SKÚŠKA') + '</div><h2 class="op-title">Veľká skúška olympionika</h2>' +
+      (okruhy.length ? '<div class="op-sub">Otázky z okruhov, z ktorých sa pripravujú úlohy</div><ul class="op-okruhy">' + okruhy.map(function (o) { return '<li><b>' + esc(o.nazov) + '</b>' + (o.pod ? ' – ' + esc(o.pod) : '') + ' <i>' + esc(o.strany) + '</i></li>'; }).join('') + '</ul>'
+        : '<div class="op-sub">15 náhodných otázok z celej kroniky</div>') +
+      '<p class="op-lead">Každý pokus je iný. Za 90 % a viac získaš zlatú medailu, za 70 % striebornú, za 50 % bronzovú.</p>'));
     examPage = seq.length; seq.push(eo); rowExam.dataset.go = examPage;
-    var pool = []; chapters.forEach(function (ch) { ch.blocks.forEach(function (b) { if (b.t === 'quiz') b.items.forEach(function (it) { pool.push({ q: it.q, options: it.options, answer: it.answer, why: it.why, from: ch.title }); }); }); });
+    /* otázky zo všetkých kvízov; tie, čo sú nad rámec učebnice ("nad": true), sa do skúšky nelosujú */
+    var pool = []; chapters.forEach(function (ch) { ch.blocks.forEach(function (b) { if (b.t === 'quiz') b.items.forEach(function (it) { if (!it.nad) pool.push({ q: it.q, options: it.options, answer: it.answer, why: it.why, from: ch.title, ch: ch.id }); }); }); });
+    function fromOkruh(o) { return pool.filter(function (x) { return o.kapitoly.indexOf(x.ch) >= 0; }); }
+    var modes = okruhy.length
+      ? [{ id: 'okres', title: 'Okresné kolo', sub: 'oba okruhy · 20 otázok', pick: function () { var n = Math.floor(20 / okruhy.length), all = []; okruhy.forEach(function (o) { all = all.concat(shuffle(fromOkruh(o)).slice(0, n)); }); return shuffle(all); } }]
+        .concat(okruhy.map(function (o) { return { id: o.id, title: o.nazov, sub: (o.pod ? o.pod + ' · ' : '') + o.strany + ' · 15 otázok', pick: function () { return shuffle(fromOkruh(o)).slice(0, 15); } }; }))
+      : [{ id: 'vsetko', title: 'Celá kronika', sub: '15 otázok', pick: function () { return shuffle(pool).slice(0, 15); } }];
     var ep = mkPage({ era: 'final', title: 'Veľká skúška' });
-    var ew = W.quiz({ title: 'Veľká skúška olympionika', items: pool }, null, { badge: 'Olympiáda', key: 'exam', pick: function () { return shuffle(pool).slice(0, Math.min(15, pool.length)); } });
+    /* najprv výber okruhu, potom kvíz; z výsledku sa dá vrátiť na výber */
+    var ew = el('div', 'exam');
+    function examMenu() {
+      var m = shell('Olympiáda', 'Veľká skúška olympionika', OL ? OL.kolo + '. Vyber si, z čoho sa chceš skúšať.' : null); m.foot.remove();
+      var box = el('div', 'ex-modes');
+      modes.forEach(function (md) {
+        var best = store.get('quiz:exam:' + md.id, 0), mm = medalFor(best);
+        var bt = el('button', 'ex-mode', '<b>' + esc(md.title) + '</b><small>' + esc(md.sub) + '</small>' + (best ? '<i class="ex-best ' + mm[0] + '">' + best + ' % · ' + esc(mm[1].toLowerCase()) + '</i>' : ''));
+        bt.onclick = function () { Snd.tap(); examRun(md); }; box.appendChild(bt);
+      });
+      m.body.appendChild(box); ew.innerHTML = ''; ew.appendChild(m);
+    }
+    function examRun(md) {
+      var q = W.quiz({ title: md.title, items: [] }, null, { badge: 'Olympiáda', key: 'exam:' + md.id, pick: md.pick, back: examMenu });
+      ew.innerHTML = ''; ew.appendChild(q); q._did = true; q._init();
+    }
+    ew._init = examMenu;
     $('.flow', ep.el).appendChild(ew); ep.el.classList.add('interactive'); ep.widgets.push(ew); seq.push(ep);
 
     /* glossary */
