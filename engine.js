@@ -329,7 +329,7 @@
     ex.el.innerHTML = '<div class="pat"></div><div class="plate"><small>TÁTO KRONIKA PATRÍ</small><input id="meno" type="text" maxlength="24" autocomplete="off" aria-label="Tvoje meno" placeholder="tvoje meno"><p>budúcej víťazke dejepisnej olympiády</p><button class="btn" id="cont" hidden></button></div>';
     seq.push(ex);
     var tp = mkPage({ bare: true, cls: 'titlep' });
-    $('.page-in', tp.el).innerHTML = '<div class="tsub">Učebnica, ktorá ožíva</div>' + SEAL + '<h1>Kronika času</h1><div class="tsub">Pravek · Doba kovov · Starý Orient · Grécko</div><div class="tfor"></div><p>Trinásť kapitol, živé obrazy, hry, kartičky a skúšky na ceste k dejepisnej olympiáde.</p>';
+    $('.page-in', tp.el).innerHTML = '<div class="tsub">Učebnica, ktorá ožíva</div>' + SEAL + '<h1>Kronika času</h1><div class="tsub">Pravek · Doba kovov · Starý Orient · Grécko</div><div class="tfor"></div><p>Štrnásť kapitol, živé obrazy, hry, kartičky a skúšky na ceste k dejepisnej olympiáde.</p>';
     seq.push(tp);
     var hw = mkPage({ title: 'Ako čítať kroniku' }), hf = $('.flow', hw.el);
     hf.innerHTML = '<h2 class="b-h2">Ako čítať túto kroniku</h2><div class="howto">' +
@@ -359,7 +359,11 @@
     var rowTl = el('button', 'toc-row', '<span class="n">≈</span><span class="t">Rieka času – všetky letopočty</span><span class="d"></span><span class="pg">000</span>');
     rowTl.style.setProperty('--era', ERAS.final.color); tf.add(rowTl);
     var rowGl = el('button', 'toc-row', '<span class="n">A–Ž</span><span class="t">Register pojmov</span><span class="d"></span><span class="pg">000</span>');
-    rowExam.style.setProperty('--era', ERAS.final.color); rowGl.style.setProperty('--era', ERAS.final.color); tf.add(rowExam); tf.add(rowGl);
+    rowExam.style.setProperty('--era', ERAS.final.color); rowGl.style.setProperty('--era', ERAS.final.color); tf.add(rowExam);
+    /* hry na otázky z olympiády (games.js) majú stránku hneď za skúškou */
+    var rowHryOl = null;
+    if (W.games && K.olympiada) { rowHryOl = el('button', 'toc-row hry', '<span class="n">ϟ</span><span class="t">Hry na olympiádu – 3 hry</span><span class="d"></span><span class="pg">000</span>'); rowHryOl.style.setProperty('--era', ERAS.final.color); tf.add(rowHryOl); }
+    tf.add(rowGl);
     tocPage = seq.length; seq = seq.concat(tf.done());
 
     function alignLeft(make) { if (!single && seq.length % 2 === 0) seq.push(make()); }
@@ -422,6 +426,7 @@
     }
     ew._init = examMenu;
     $('.flow', ep.el).appendChild(ew); ep.el.classList.add('interactive'); ep.widgets.push(ew); seq.push(ep);
+    if (rowHryOl) { var hp = mkPage({ era: 'final', title: 'Hry na olympiádu' }), hw = W.games({ t: 'games', group: 'ol' }); $('.flow', hp.el).appendChild(hw); hp.el.classList.add('interactive'); hp.widgets.push(hw); rowHryOl.dataset.go = seq.length; seq.push(hp); }
 
     /* glossary */
     var terms = allTerms(), seen = {}, gl = [];
@@ -444,8 +449,8 @@
 
     /* numbers, toc */
     seq.forEach(function (pg, i) { pg.idx = i; var f = $('.folio', pg.el); if (f) f.textContent = i; });
-    if (rowHry) { for (var hi = 0; hi < seq.length; hi++) if ($('[data-hub]', seq[hi].el)) { rowHry.dataset.go = hi; break; } }
-    tocRows.concat([rowTl, rowExam, rowGl, rowHry]).forEach(function (row) { if (!row) return; var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
+    if (rowHry) { for (var hi = 0; hi < seq.length; hi++) if ($('[data-hub="bo"]', seq[hi].el)) { rowHry.dataset.go = hi; break; } }
+    tocRows.concat([rowTl, rowExam, rowGl, rowHry, rowHryOl]).forEach(function (row) { if (!row) return; var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
     measure.innerHTML = '';
 
     /* mount leaves */
@@ -460,7 +465,7 @@
     var tabDefs = [], seenE = {};
     chapters.forEach(function (ch) { if (seenE[ch.era]) return; seenE[ch.era] = 1; tabDefs.push({ label: ERAS[ch.era].name, color: ERAS[ch.era].color, era: ch.era, run: function () { go(ch._start); } }); });
     tabDefs.push({ label: 'Skúška', color: ERAS.final.color, era: 'final', run: function () { go(examPage); } });
-    var hryDef = K.hry ? { label: 'ϟ Hry', cls: 'hry', title: 'Hry z Olympu', run: function () { Snd.tap(); K.hry.open(); } } : null;
+    var hryDef = K.hry ? { label: 'ϟ Hry', cls: 'hry', title: 'Hry', run: function () { Snd.tap(); K.hry.open(); } } : null;
     function fillTabs(host, defs) {
       if (!host) return; host.innerHTML = '';
       defs.forEach(function (d) {

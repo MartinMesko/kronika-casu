@@ -11,11 +11,11 @@ KNIHA.olympiada = {
     { "id": "pravek", "nazov": "Obrazy pravekého sveta", "strany": "učebnica s. 4–18",
       "kapitoly": ["cas-a-dejiny", "vyvoj-cloveka", "lovci-a-zberaci", "pastieri-a-rolnici", "med-a-bronz", "zelezo-a-kelti"] },
     { "id": "starovek", "nazov": "Obrazy starovekého sveta", "pod": "Staroveký Orient a staroveké Grécko", "strany": "učebnica s. 19–38",
-      "kapitoly": ["mezopotamia", "egypt", "india-cina-azia", "grecko-baji-a-povesti", "bohovia-z-olympu", "davnoveke-grecko", "klasicke-grecko"] }
+      "kapitoly": ["mezopotamia", "egypt", "india-cina-azia", "grecko-baji-a-povesti", "bohovia-z-olympu", "davnoveke-grecko", "klasicke-grecko", "macedonia-a-helenizmus"] }
   ],
   "ucebnica": {
-    "vyvoj-cloveka": "s. 7", "lovci-a-zberaci": "s. 7–10", "pastieri-a-rolnici": "s. 11–12", "med-a-bronz": "s. 13–15", "zelezo-a-kelti": "s. 16–18",
+    "cas-a-dejiny": "s. 4–6", "vyvoj-cloveka": "s. 7", "lovci-a-zberaci": "s. 7–10", "pastieri-a-rolnici": "s. 11–12", "med-a-bronz": "s. 13–15", "zelezo-a-kelti": "s. 16–18",
     "mezopotamia": "s. 19–22", "egypt": "s. 22–24", "india-cina-azia": "s. 19 a 24 (India a Čína)",
-    "grecko-baji-a-povesti": "s. 25–27", "bohovia-z-olympu": "s. 27, zvyšok je rozšírenie", "davnoveke-grecko": "s. 28–30", "klasicke-grecko": "s. 31–35"
+    "grecko-baji-a-povesti": "s. 25–27", "bohovia-z-olympu": "s. 27, zvyšok je rozšírenie", "davnoveke-grecko": "s. 28–30", "klasicke-grecko": "s. 31–35", "macedonia-a-helenizmus": "s. 36–38"
   }
 };

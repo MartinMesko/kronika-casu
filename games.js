@@ -1,6 +1,7 @@
 /* Kronika času — Hry z Olympu.
    Pridáva do knihy dva bloky (galéria bohov, rozcestník hier) a „arénu“: vrstvu na celú
-   obrazovku nad knihou, v ktorej bežia štyri hry. Údaje o bohoch sú v bohovia.js.
+   obrazovku nad knihou, v ktorej bežia hry: štyri o bohoch (údaje v bohovia.js) a tri na otázky
+   z olympiády (berú otázky, letopočty a pojmy priamo z kapitol podľa okruhov v olympiada.js).
    Načítava sa pred engine.js a zaregistruje sa cez KNIHA.plugins. */
 (function () {
   'use strict';
@@ -163,7 +164,67 @@
     '.rd-now .who{width:4em;height:4em;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2.5px #d2aa4f;animation:rdPop .45s cubic-bezier(.3,1.5,.5,1)}',
     '.rd-now .who img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}',
     '.rd-now b.nm{font-family:var(--f-display);font-weight:400;font-size:1.4em;color:#0e6585}',
-    '.rd-now p{margin:.1em 0 0;font-size:.9em;line-height:1.25}'
+    '.rd-now p{margin:.1em 0 0;font-size:.9em;line-height:1.25}',
+    /* skupiny hier v rozcestníku */
+    '.gh-seg{display:inline-flex;gap:.25em;padding:.25em;border-radius:3em;background:#0a1428b3;box-shadow:inset 0 0 0 1px #d2aa4f88}',
+    '#arena .gh-seg button{border:0;background:none;border-radius:3em;padding:.5em 1.1em;min-height:2.5em;font-family:var(--f-caps);letter-spacing:.08em;font-size:.8em;color:#f3e2b3;white-space:nowrap;transition:background .2s,color .2s}',
+    '#arena .gh-seg button.on{background:linear-gradient(180deg,#f1d98f,#c99a35);color:#2a1c08;box-shadow:0 2px 8px #0006}',
+    '.gh-tiles.n3{grid-template-columns:repeat(3,1fr);max-width:44em}',
+    '.gh-tiles.n3 .gh-img img{object-position:50% 50%}',
+    '.w .gh-tiles.n3{grid-template-columns:1fr 1fr}.w .gh-tiles.n3 .gh-tile:first-child{grid-column:1/-1}',
+    '@media (max-aspect-ratio:1/1){.gh{grid-template-rows:auto auto minmax(0,1fr)}.gh-tiles.n3{grid-template-columns:1fr 1fr}.gh-tiles.n3 .gh-tile:first-child{grid-column:1/-1}}',
+    /* výstup na Olymp */
+    '.vy{width:min(100%,60em);height:100%;max-height:40em;display:grid;gap:.7em;grid-template-rows:auto minmax(0,1fr) auto}',
+    '.vy-side{display:grid;gap:.4em;min-height:0}',
+    '.vy-pic{display:none;position:relative;border-radius:.9em;overflow:hidden;box-shadow:0 0 0 1.5px #d2aa4f,0 10px 26px #0009;min-height:0}',
+    '.vy-pic img{width:100%;height:100%;object-fit:cover;display:block}',
+    '.vy-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a1428e6)}',
+    '.vy-cap{position:absolute;left:0;right:0;bottom:.6em;z-index:1;text-align:center;font-family:var(--f-display);font-size:1.4em;color:#ffe6a6;text-shadow:0 2px 8px #000}',
+    '.vy-path{display:flex;gap:.22em;align-items:center}',
+    '.vy-path i{flex:1;height:.6em;border-radius:1em;background:#ffffff26;box-shadow:inset 0 0 0 1px #d2aa4f55;transition:background .4s,box-shadow .4s,transform .4s}',
+    '.vy-path i.done{background:linear-gradient(90deg,#c99a35,#f1d98f)}',
+    '.vy-path i.cur{background:#fff3b0;box-shadow:0 0 12px #ffd76a;transform:scaleY(1.5)}',
+    '.vy-path b{flex:none;font-family:var(--f-caps);font-weight:400;font-size:.7em;letter-spacing:.1em;color:#ffe6a6;padding-left:.3em}',
+    '.vy-card{background:#f4ead2;color:#2a2018;border-radius:.9em;padding:.8em .9em;box-shadow:0 8px 24px #0009;display:grid;gap:.55em;align-content:start;align-self:start;max-height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}',
+    '.vy-card .ar-sub{color:#7a6a4d}',
+    '.vy-q{margin:0;font-family:var(--f-display);font-size:1.3em;line-height:1.2;color:#0e3d55}',
+    '.vy-opts{display:grid;gap:.4em}',
+    '#arena .vy-opt{display:flex;align-items:center;gap:.6em;text-align:left;border:1.5px solid #cdb98a;background:#fffaf0;color:#2a2018;border-radius:.6em;padding:.5em .7em;min-height:2.8em;line-height:1.25;transition:transform .1s,opacity .3s,background .2s}',
+    '.vy-opt u{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#0e6585;color:#fff;font-family:var(--f-caps);font-size:.8em;text-decoration:none}',
+    '#arena .vy-opt:active{transform:scale(.985)}',
+    '#arena .vy-opt.ok{background:#cdeed5;border-color:#3f9a5c}',
+    '#arena .vy-opt.no{background:#f6c9c0;border-color:#c0503c;animation:arShake .35s}',
+    '#arena .vy-opt.gone{opacity:.28;pointer-events:none}',
+    '.vy-opts.done .vy-opt{pointer-events:none}',
+    '.vy-why{font-size:.95em;line-height:1.3;border-top:1px solid #cdb98a;padding-top:.5em}',
+    '.vy-why[hidden]{display:none}',
+    '.vy-foot{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:2.9em}',
+    '.vy-lives{display:inline-flex;gap:.35em;align-items:center}',
+    '.vy-lives i{width:1.05em;height:1.5em;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb84a 55%,#e0662a);box-shadow:0 0 12px #ffb84aaa;transition:opacity .4s,filter .4s,transform .4s}',
+    '.vy-lives i.off{opacity:.25;filter:grayscale(1);box-shadow:none;transform:scale(.8)}',
+    '@media (min-aspect-ratio:5/4){.vy{grid-template-columns:minmax(0,15em) 1fr;grid-template-rows:minmax(0,1fr) auto;column-gap:1.2em}.vy-side{grid-template-rows:minmax(0,1fr) auto;height:100%}.vy-pic{display:block}.vy-foot{grid-column:1/-1}.vy-opts{grid-template-columns:1fr 1fr}.vy-card{align-self:center;max-height:100%}}',
+    /* čo bolo skôr */
+    '.sk{width:min(100%,52em);height:100%;max-height:38em;display:grid;gap:.7em;grid-template-rows:auto minmax(0,1fr) auto}',
+    '.sk-head{text-align:center}',
+    '.sk-head h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.7em;color:#ffe6a6;text-shadow:0 2px 10px #000;line-height:1.1}',
+    '.sk-pair{display:grid;gap:.6em;grid-template-rows:1fr 1fr;min-height:0}',
+    '#arena .sk-card{position:relative;border:0;border-radius:.9em;background:#f4ead2;color:#2a2018;padding:.8em .9em;box-shadow:0 0 0 1.5px #d2aa4f,0 8px 22px #0009;display:grid;place-content:center;justify-items:center;gap:.45em;text-align:center;min-height:0;font-size:1.05em;line-height:1.3;transition:transform .15s,box-shadow .25s,opacity .3s;animation:arRise .45s both}',
+    '#arena .sk-card:nth-child(2){animation-delay:.12s}',
+    '#arena .sk-card:active{transform:scale(.985)}',
+    '.sk-date{font-family:var(--f-display);font-size:1.35em;color:#0e6585;line-height:1.1;animation:skFlip .5s cubic-bezier(.3,1.4,.5,1) both}',
+    '@keyframes skFlip{from{opacity:0;transform:rotateX(90deg)}}',
+    '.sk-tag{font-family:var(--f-caps);font-size:.68em;letter-spacing:.14em;border-radius:2em;padding:.2em .8em;background:#7a6a4d;color:#fff}',
+    '.sk-card.first .sk-tag{background:#2f8a4e}',
+    '#arena .sk-card.first{box-shadow:0 0 0 3px #7fe0a0,0 0 30px #7fe0a077}',
+    '#arena .sk-card.no{box-shadow:0 0 0 3px #ff8c7a;animation:arShake .35s}',
+    '.sk-pair.done .sk-card{pointer-events:none}',
+    '.sk-foot{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:2.9em}',
+    '.sk-msg{font-size:.95em;line-height:1.25;text-shadow:0 1px 6px #000}',
+    '@media (min-aspect-ratio:5/4){.sk-pair{grid-template-rows:none;grid-template-columns:1fr 1fr;max-height:20em;align-self:center;height:100%}}',
+    /* lovec pojmov */
+    '.pj-kind{font-family:var(--f-caps);font-size:.74em;letter-spacing:.14em;color:#e9d7a6;text-shadow:0 1px 6px #000}',
+    '.pj-clue{background:#f4ead2;color:#2a2018;border-radius:.9em;padding:.85em 1em;box-shadow:0 8px 22px #0009;font-size:1.1em;line-height:1.35;max-width:30em;text-align:left;animation:arRise .35s both}',
+    '#arena .bl-opt.pj{padding:.5em .8em;border-radius:.8em;justify-content:center;text-align:center;line-height:1.2;letter-spacing:.03em}'
   ].join('\n');
 
   (K.plugins = K.plugins || []).push(function (A) {
@@ -215,15 +276,17 @@
       return root;
     };
     var hubs = [];
+    /* b.group: 'ol' = hry na otázky z olympiády, inak hry o bohoch */
     A.W.games = function (b) {
-      var root = A.shell('Hry', b.title || 'Hry z Olympu', 'Štyri hry o gréckych bohoch. Otvoria sa na celú obrazovku.'), body = root.body;
-      body.classList.add('fill'); root.dataset.hub = '1'; root.foot.remove();
-      function draw() { body.innerHTML = ''; body.appendChild(tiles(open)); }
+      var gid = b.group === 'ol' && UNITS.length ? 'ol' : 'bo', ol = gid === 'ol';
+      var root = A.shell('Hry', b.title || (ol ? 'Hry na olympiádu' : 'Hry z Olympu'), ol ? 'Tri hry na otázky, letopočty a pojmy z okruhov olympiády. Otvoria sa na celú obrazovku.' : 'Štyri hry o gréckych bohoch. Otvoria sa na celú obrazovku.'), body = root.body;
+      body.classList.add('fill'); root.dataset.hub = gid; root.foot.remove();
+      function draw() { body.innerHTML = ''; body.appendChild(tiles(open, gid)); }
       root._init = draw; hubs.push({ root: root, draw: draw }); return root;
     };
 
     /* ───────── aréna ───────── */
-    var arena = el('div'); arena.id = 'arena'; arena.hidden = true; arena.setAttribute('role', 'dialog'); arena.setAttribute('aria-label', 'Hry z Olympu');
+    var arena = el('div'); arena.id = 'arena'; arena.hidden = true; arena.setAttribute('role', 'dialog'); arena.setAttribute('aria-label', 'Hry');
     arena.innerHTML = '<div class="ar-bg"></div><div class="ar-dust"></div><header class="ar-top"><button class="ar-back"></button><div class="ar-title"></div><div class="ar-hud"></div></header><main class="ar-main"></main><div class="ar-toast" role="status"></div><canvas class="ar-fx"></canvas>';
     scene.appendChild(arena);
     var main = $('.ar-main', arena), hud = $('.ar-hud', arena), ttl = $('.ar-title', arena), backBt = $('.ar-back', arena), toastEl = $('.ar-toast', arena);
@@ -277,30 +340,67 @@
     document.addEventListener('keydown', function (e) { if (!arena.hidden && e.key === 'Escape') { if (inGame) hub(); else close(); } });
     window.addEventListener('resize', function () { if (arena.hidden) return; backdrop(); if (current && current.fit) current.fit(); });
 
+    /* ───────── hry na olympiádu: spoločné ───────── */
+    /* okruhy z olympiada.js: celé okresné kolo + každý tematický celok zvlášť */
+    var OL = K.olympiada, UNITS = [];
+    if (OL && OL.okruhy && OL.okruhy.length) {
+      UNITS = [{ id: 'okres', name: 'Okresné kolo', sub: 'oba okruhy', ch: [].concat.apply([], OL.okruhy.map(function (o) { return o.kapitoly; })) }]
+        .concat(OL.okruhy.map(function (o) { return { id: o.id, name: o.nazov, sub: o.strany, ch: o.kapitoly }; }));
+    }
+    function inUnit(u) { return A.chapters.filter(function (ch) { return u.ch.indexOf(ch.id) >= 0; }); }
+    function norm(s) { return A.plain(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function cap(s) { return s.charAt(0).toLocaleUpperCase('sk') + s.slice(1); }
+    /* úvod hry: výber okruhu; rec(b) = ako vypísať rekord uložený pod hra:<hra>:<okruh> */
+    function unitMenu(g, title, text, rec, onPick) {
+      main.innerHTML = '<div class="ar-menu"><h3>' + title + '</h3><p>' + text + '</p><div class="ar-row"></div></div>';
+      UNITS.forEach(function (u) {
+        var best = store.get('hra:' + g.id + ':' + u.id, 0), bt = el('button', 'ar-btn big', '<b>' + esc(u.name) + '</b><small>' + esc(u.sub) + (best ? ' · rekord ' + esc(rec(best)) : '') + '</small>');
+        bt.onclick = function () { Snd.tap(); onPick(u); }; $('.ar-row', main).appendChild(bt);
+      });
+    }
+
     var MEDAL = ['', 'bronz', 'striebro', 'zlato'];
     var GAMES = [
-      { id: 'pexeso', name: 'Pexeso bohov', desc: 'Nájdi dvojicu: boh a jeho znak.', img: 'boh-atena', run: pexeso },
-      { id: 'kto', name: 'Kto som?', desc: 'Uhádni boha z čo najmenej nápovedí.', img: 'boh-hermes', run: kto },
-      { id: 'blesky', name: 'Blesky z Olympu', desc: '60 sekúnd, čo najviac správnych odpovedí.', img: 'boh-zeus', run: blesky },
-      { id: 'rodina', name: 'Rodina bohov', desc: 'Poskladaj rodokmeň Olympu.', img: 'boh-hera', run: rodina }
-    ];
-    function tiles(onPick) {
-      var box = el('div', 'gh-tiles');
-      GAMES.forEach(function (g, i) {
+      { id: 'vystup', grp: 'ol', name: 'Výstup na Olymp', desc: 'Dvanásť otázok, tri pochodne. Vystúpiš až na vrchol?', img: 'hra-vystup', run: vystup },
+      { id: 'skor', grp: 'ol', name: 'Čo bolo skôr?', desc: 'Dve udalosti. Ktorá sa stala skôr?', img: 'hra-skor', run: skor },
+      { id: 'pojmy', grp: 'ol', name: 'Lovec pojmov', desc: '90 sekúnd: k vysvetleniu nájdi pojem či meno.', img: 'hra-pojmy', run: pojmy },
+      { id: 'pexeso', grp: 'bo', name: 'Pexeso bohov', desc: 'Nájdi dvojicu: boh a jeho znak.', img: 'boh-atena', run: pexeso },
+      { id: 'kto', grp: 'bo', name: 'Kto som?', desc: 'Uhádni boha z čo najmenej nápovedí.', img: 'boh-hermes', run: kto },
+      { id: 'blesky', grp: 'bo', name: 'Blesky z Olympu', desc: '60 sekúnd, čo najviac správnych odpovedí.', img: 'boh-zeus', run: blesky },
+      { id: 'rodina', grp: 'bo', name: 'Rodina bohov', desc: 'Poskladaj rodokmeň Olympu.', img: 'boh-hera', run: rodina }
+    ].filter(function (g) { return g.grp !== 'ol' || UNITS.length; });
+    var GROUPS = [
+      { id: 'ol', name: 'Na olympiádu', title: 'Hry na olympiádu', text: 'Otázky, letopočty a pojmy z okruhov okresného kola.' },
+      { id: 'bo', name: 'Bohovia z Olympu', title: 'Hry z Olympu', text: 'Štyri hry o gréckych bohoch.' }
+    ].filter(function (x) { return GAMES.some(function (g) { return g.grp === x.id; }); });
+    var grp = store.get('hra:grp', GROUPS[0].id);
+    function tiles(onPick, gid) {
+      var list = GAMES.filter(function (g) { return g.grp === gid; }), box = el('div', 'gh-tiles' + (list.length === 3 ? ' n3' : ''));
+      list.forEach(function (g, i) {
         var m = store.get('hra:' + g.id, 0);
         var bt = el('button', 'gh-tile', '<span class="gh-img">' + pic(g.img, '') + '</span><span class="gh-txt"><b>' + esc(g.name) + '</b><small>' + esc(g.desc) + '</small></span>' + (m ? '<i class="gh-medal m' + m + '">' + MEDAL[m] + '</i>' : ''));
         bt.style.setProperty('--i', i); bt.onclick = function () { Snd.tap(); onPick(g.id); }; box.appendChild(bt);
       });
       return box;
     }
-    function hub() {
+    /* gid = skupina, ktorú treba ukázať; bez neho tá, v ktorej sa hralo naposledy */
+    function hub(gid) {
       clear(); setTop('', false);
-      main.innerHTML = '<div class="gh"><div class="gh-head"><div class="ar-sub">Kronika času · grécki bohovia</div><h2>Hry z Olympu</h2><p>Vyber si hru. Za každú môžeš získať medailu.</p></div></div>';
-      $('.gh', main).appendChild(tiles(play));
+      if (typeof gid === 'string') grp = gid;
+      if (!GROUPS.some(function (x) { return x.id === grp; })) grp = GROUPS[0].id;
+      store.set('hra:grp', grp);
+      var cur = GROUPS.filter(function (x) { return x.id === grp; })[0];
+      main.innerHTML = '<div class="gh"><div class="gh-head"><div class="ar-sub">Kronika času · hry</div><h2>' + cur.title + '</h2><p>' + cur.text + ' Za každú hru môžeš získať medailu.</p></div>' + (GROUPS.length > 1 ? '<div class="gh-seg"></div>' : '') + '</div>';
+      var seg = $('.gh-seg', main);
+      if (seg) GROUPS.forEach(function (x) {
+        var bt = el('button', x.id === grp ? 'on' : '', esc(x.name)); bt.setAttribute('aria-pressed', x.id === grp ? 'true' : 'false');
+        bt.onclick = function () { if (x.id !== grp) { Snd.tap(); hub(x.id); } }; seg.appendChild(bt);
+      });
+      $('.gh', main).appendChild(tiles(play, grp));
     }
     function play(id) {
       var g = GAMES.filter(function (x) { return x.id === id; })[0]; if (!g) { hub(); return; }
-      clear(); setTop(g.name, true); main.innerHTML = ''; current = g.run(g) || {};
+      grp = g.grp; clear(); setTop(g.name, true); main.innerHTML = ''; current = g.run(g) || {};
     }
     /* o: rank 0–3, big, text, sub */
     function finish(g, o) {
@@ -450,6 +550,214 @@
         finish(g, { rank: rank, big: (q.length - Math.min(miss, q.length)) + ' / ' + q.length, text: 'Rodokmeň Olympu je hotový. ' + (miss ? 'Počet omylov: ' + miss + '.' : 'Bez jediného omylu!'), sub: 'Kronos + Rhea → Zeus a jeho súrodenci → Diove deti' });
       }
       show(); return {};
+    }
+
+    /* ───────── 5. výstup na Olymp: otázky zo skúšky, tri pochodne ───────── */
+    function poolQ(u) {
+      var out = [];
+      inUnit(u).forEach(function (ch) { ch.blocks.forEach(function (b) { if (b.t === 'quiz') b.items.forEach(function (it) { if (!it.nad) out.push({ q: it.q, options: it.options, answer: it.answer, why: it.why, from: A.plain(ch.title) }); }); }); });
+      return out;
+    }
+    function vystup(g) {
+      var N = 12;
+      unitMenu(g, 'Vystúp až na Olymp', 'Dvanásť schodov, dvanásť otázok. Za správnu odpoveď vystúpiš o schod vyššie, za chybu ti zhasne jedna z troch pochodní. Dvakrát ti poradí Aténa: škrtne dve nesprávne odpovede.', function (b) { return b >= N ? 'vrchol' : b + '. schod'; }, start);
+      function start(u) {
+        var qs = shuffle(poolQ(u)), qi = 0, step = 0, lives = 3, jok = 2, cur = null, answered = false, usedHere = false;
+        if (qs.length < 4) { hub(); return; }
+        main.innerHTML = '<div class="vy"><div class="vy-side"><div class="vy-pic">' + pic('hra-vystup', '') + '<span class="vy-cap"></span></div><div class="vy-path"></div></div>' +
+          '<div class="vy-card"><div class="ar-sub vy-from"></div><p class="vy-q"></p><div class="vy-opts"></div><div class="vy-why" hidden></div></div>' +
+          '<div class="vy-foot"><span class="vy-lives" role="img"></span><span class="ar-row"><button class="ar-btn ghost vy-jok"></button><button class="ar-btn vy-next" hidden>Ďalej ›</button></span></div></div>';
+        var path = $('.vy-path', main), opts = $('.vy-opts', main), why = $('.vy-why', main), nextBt = $('.vy-next', main), jokBt = $('.vy-jok', main), livesEl = $('.vy-lives', main), card = $('.vy-card', main);
+        for (var k = 0; k < N; k++) path.appendChild(el('i')); path.appendChild(el('b', '', 'Olymp'));
+        function status() {
+          $$('i', path).forEach(function (s, j) { s.className = j < step ? 'done' : j === step ? 'cur' : ''; });
+          var left = N - step;
+          hud.textContent = 'schod ' + Math.min(step + 1, N) + ' / ' + N;
+          $('.vy-cap', main).textContent = left <= 0 ? 'Na vrchole!' : 'Ešte ' + left + (left === 1 ? ' schod' : left < 5 ? ' schody' : ' schodov');
+          livesEl.innerHTML = ''; for (var j = 0; j < 3; j++) livesEl.appendChild(el('i', j < lives ? '' : 'off')); livesEl.setAttribute('aria-label', 'Horiace pochodne: ' + lives);
+          jokBt.textContent = 'Rada Atény · ' + jok + '×'; jokBt.hidden = answered || usedHere || !jok;
+        }
+        function ask() {
+          if (qi >= qs.length) { qs = shuffle(qs); qi = 0; }
+          cur = qs[qi++]; answered = false; usedHere = false;
+          $('.vy-from', main).textContent = cur.from; $('.vy-q', main).innerHTML = A.fmt(cur.q);
+          opts.classList.remove('done'); opts.innerHTML = ''; why.hidden = true; nextBt.hidden = true; card.scrollTop = 0;
+          shuffle(cur.options.map(function (t, j) { return { t: t, ok: j === cur.answer }; })).forEach(function (o, j) {
+            var bt = el('button', 'vy-opt', '<u>' + 'ABCD'.charAt(j) + '</u><span>' + A.fmt(o.t) + '</span>'); bt._o = o;
+            bt.onclick = function () { pick(bt, o); }; opts.appendChild(bt);
+          });
+          status();
+        }
+        function pick(bt, o) {
+          if (answered) return; answered = true; opts.classList.add('done');
+          $$('.vy-opt', opts).forEach(function (x) { if (x._o.ok) x.classList.add('ok'); });
+          if (o.ok) { step++; Snd.ok(); zap(); } else { lives--; bt.classList.add('no'); Snd.bad(); }
+          why.innerHTML = '<b>' + (o.ok ? 'Správne.' : 'Tentoraz nie.') + '</b> ' + (cur.why ? A.fmt(cur.why) : ''); why.hidden = false;
+          nextBt.hidden = false; nextBt.textContent = step >= N ? 'Na vrchol ›' : lives <= 0 ? 'Koniec výstupu ›' : 'Ďalej ›';
+          status(); later(function () { card.scrollTop = card.scrollHeight; }, 60);
+        }
+        nextBt.onclick = function () { Snd.tap(); if (step >= N || lives <= 0) end(); else ask(); };
+        jokBt.onclick = function () {
+          if (answered || usedHere || !jok) return; jok--; usedHere = true; Snd.tap();
+          shuffle($$('.vy-opt', opts).filter(function (x) { return !x._o.ok; })).slice(0, 2).forEach(function (x) { x.classList.add('gone'); });
+          status();
+        };
+        function end() {
+          var top = step >= N, miss = 3 - lives, rank = top ? (miss <= 1 ? 3 : 2) : step >= 6 ? 1 : 0, key = 'hra:vystup:' + u.id;
+          if (step > store.get(key, 0)) store.set(key, step);
+          finish(g, {
+            rank: rank, big: top ? 'Si na Olympe!' : step ? step + '. schod' : 'Na úpätí',
+            text: top ? (miss ? 'Vystúpila si až na vrchol. Cestou ' + (miss === 1 ? 'zhasla jedna pochodeň.' : 'zhasli dve pochodne.') : 'Vystúpila si až na vrchol a všetky tri pochodne horia!') : 'Pochodne zhasli' + (step ? ' na ' + step + '. schode z ' + N : ' hneď na úpätí') + '. Skús to znova, otázky budú iné.',
+            sub: esc(u.name) + ' · zlato: vrchol najviac s jednou chybou · bronz: 6. schod'
+          });
+        }
+        ask();
+      }
+      return {};
+    }
+
+    /* ───────── 6. čo bolo skôr: letopočty z časových tabuliek ───────── */
+    /* Letopočet ako číslo (pred Kr. záporné) a p = neistota v rokoch; rozsahy (od – do) vracajú null a do hry nejdú. */
+    function rok(d) {
+      var s = A.plain(d).replace(/\([^)]*\)/g, '').replace(/[   ]/g, ' ').trim(), bc = /pred Kr/.test(s), m, n;
+      if (/–/.test(s)) return null;
+      if (/prelom/.test(s)) return { y: 0, p: 40 };
+      if ((m = s.match(/(\d+)\.\s*tisícročie/))) { n = +m[1]; return bc ? { y: -(n * 1000 - 500), p: 450 } : { y: (n - 1) * 1000 + 500, p: 450 }; }
+      if ((m = s.match(/(\d+)\.\s*storočie/))) { n = +m[1]; return bc ? { y: -(n * 100 - 50), p: 45 } : { y: (n - 1) * 100 + 50, p: 45 }; }
+      if ((m = s.match(/\d+\.\s*\d+\.\s*(\d{3,4})/))) return { y: +m[1], p: 0 };
+      m = s.match(/(\d[\d ]*(?:,\d+)?)\s*(mil\.|tis\.)?/); if (!m) return null;
+      n = parseFloat(m[1].replace(/ /g, '').replace(',', '.')) * (m[2] === 'mil.' ? 1e6 : m[2] === 'tis.' ? 1e3 : 1); if (!isFinite(n)) return null;
+      if (!bc && /^pred\s/.test(s)) return { y: -n, p: n * 0.15 };
+      return { y: bc ? -n : n, p: /okolo|približne|takmer|asi/.test(s) ? Math.max(40, n * 0.05) : 0 };
+    }
+    function udalosti(u) {
+      var out = [], seen = {};
+      inUnit(u).forEach(function (ch) {
+        ch.blocks.forEach(function (b) {
+          if (b.t !== 'dates') return;
+          b.items.forEach(function (it) {
+            var r = rok(it.date); if (!r) return;
+            var t = A.plain(it.text).replace(/\s*\([^)]*\)/g, '').replace(/\s+podľa (výpiskov|učebnice)/g, '').replace(/\s+–\s+týmto rokom.*$/, '').replace(/\s+([,;.])/g, '$1').trim(), k = r.p ? norm(t).slice(0, 18) : 'y' + r.y;
+            if (!t || seen[k]) return; seen[k] = 1;
+            out.push({ y: r.y, p: r.p, text: cap(t), date: A.plain(it.date).replace(/\s*\([^)]*\)/g, '').trim() });
+          });
+        });
+      });
+      return out;
+    }
+    /* dvojica je férová, len keď sú obe udalosti na tej istej strane letopočtu a rozdiel je väčší než neistota oboch */
+    function fer(a, b) { var d = Math.abs(a.y - b.y); return (a.y <= 0) === (b.y <= 0) && d >= 1 && d > a.p + b.p; }
+    function skor(g) {
+      var N = 12;
+      unitMenu(g, 'Čo bolo skôr?', 'Uvidíš dve udalosti. Ťukni na tú, ktorá sa stala skôr, potom sa ukážu oba letopočty. Čaká ťa ' + N + ' dvojíc a postupne budú k sebe bližšie.', function (b) { return b + ' / ' + N; }, start);
+      function start(u) {
+        var E = udalosti(u), used = {}, ad = 0, r = 0, score = 0, cur = null, done = false;
+        function pair() {
+          for (var round = 0; round < 2; round++) {
+            for (var t = 0; t < 80; t++) {
+              var a = E[Math.floor(Math.random() * E.length)]; if (!a || used[a.text] || (a.y > 0 && ad >= 3)) continue;
+              var c = E.filter(function (b) { return b !== a && !used[b.text] && fer(a, b); }); if (!c.length) continue;
+              c.sort(function (x, y) { return Math.abs(x.y - a.y) - Math.abs(y.y - a.y); });
+              var b = c[Math.floor(Math.random() * Math.min(c.length, r < 4 ? c.length : r < 8 ? 8 : 4))];
+              used[a.text] = used[b.text] = 1; if (a.y > 0) ad++;
+              return Math.random() < 0.5 ? [a, b] : [b, a];
+            }
+            used = {}; ad = 0;
+          }
+          return null;
+        }
+        main.innerHTML = '<div class="sk"><div class="sk-head"><div class="ar-sub">' + esc(u.name) + '</div><h3>Čo bolo skôr?</h3></div><div class="sk-pair"></div><div class="sk-foot"><div class="sk-msg"></div><button class="ar-btn sk-next" hidden>Ďalej ›</button></div></div>';
+        var box = $('.sk-pair', main), msg = $('.sk-msg', main), nextBt = $('.sk-next', main);
+        function show() {
+          cur = pair(); if (!cur) { end(); return; }
+          done = false; box.classList.remove('done'); box.innerHTML = ''; msg.textContent = 'Ťukni na udalosť, ktorá sa stala skôr.'; nextBt.hidden = true; hud.textContent = (r + 1) + ' / ' + N;
+          cur.forEach(function (e, j) { var bt = el('button', 'sk-card', '<span class="sk-text">' + esc(e.text) + '</span>'); bt.onclick = function () { pick(j); }; box.appendChild(bt); });
+        }
+        function pick(j) {
+          if (done) return; done = true; box.classList.add('done');
+          var first = cur[0].y < cur[1].y ? 0 : 1, good = j === first, cards = $$('.sk-card', box);
+          cards.forEach(function (c, i) {
+            c.classList.add(i === first ? 'first' : 'later');
+            c.insertAdjacentHTML('afterbegin', '<span class="sk-tag">' + (i === first ? 'skôr' : 'neskôr') + '</span>');
+            c.insertAdjacentHTML('beforeend', '<span class="sk-date">' + esc(cur[i].date) + '</span>');
+          });
+          if (good) { score++; Snd.ok(); zap(); } else { cards[j].classList.add('no'); Snd.bad(); }
+          msg.innerHTML = good ? '<b>Správne.</b> Pozri si oba letopočty.' : '<b>Naopak.</b> Pozri si oba letopočty.';
+          r++; nextBt.hidden = false; nextBt.textContent = r >= N ? 'Výsledok ›' : 'Ďalej ›';
+        }
+        nextBt.onclick = function () { Snd.tap(); if (r >= N) end(); else show(); };
+        function end() {
+          var rank = score >= 11 ? 3 : score >= 9 ? 2 : score >= 6 ? 1 : 0, key = 'hra:skor:' + u.id, best = Math.max(score, store.get(key, 0)); store.set(key, best);
+          finish(g, { rank: rank, big: score + ' / ' + N, text: rank === 3 ? 'V letopočtoch sa vyznáš ako kronikárka!' : 'Na zlato treba 11 správnych, na striebro 9, na bronz 6.', sub: esc(u.name) + ' · rekord ' + best + ' / ' + N });
+        }
+        if (E.length < 6) { hub(); return; }
+        show();
+      }
+      return {};
+    }
+
+    /* ───────── 7. lovec pojmov: vysvetlenie → pojem alebo meno ───────── */
+    function pojmyData(u) {
+      var out = [], seen = {};
+      /* vysvetlenie nesmie prezradiť odpoveď (porovnávajú sa kmene slov bez diakritiky) */
+      function leak(a, c) { var n = norm(c); return norm(a).split(/[^a-z0-9]+/).some(function (w) { return w.length >= 4 && n.indexOf(w.slice(0, Math.max(4, w.length - 2))) >= 0; }); }
+      function add(a, c, kind, chid) {
+        a = A.plain(a).trim(); c = A.plain(c).trim(); var k = norm(a);
+        if (!a || !c || seen[k] || leak(a, c)) return; seen[k] = 1; out.push({ a: a, clue: cap(c), kind: kind, ch: chid });
+      }
+      inUnit(u).forEach(function (ch) {
+        ch.blocks.forEach(function (b) {
+          if (b.t === 'terms') b.items.forEach(function (it) { add(it.term, it.def, 't', ch.id); });
+          if (b.t === 'people') b.items.forEach(function (it) { var ro = it.role || '', tx = it.text || ''; add(it.name, ro && norm(tx).indexOf(norm(ro)) !== 0 ? ro + '. ' + tx : tx || ro, 'p', ch.id); });
+        });
+      });
+      return out;
+    }
+    /* názvy toho istého – nikdy nie ako nesprávna možnosť jeden k druhému */
+    var SYN = ['eneolit', 'chalkolit', 'medena doba', 'doba medena'];
+    function pojmy(g) {
+      var T = 90000, over = false, raf = 0;
+      unitMenu(g, 'Lovec pojmov', 'Máš 90 sekúnd. Prečítaj si vysvetlenie a ťukni na pojem alebo meno, ku ktorému patrí. Za chybu strácaš 4 sekundy, za sériu piatich správnych získaš 5 sekúnd navyše.', function (b) { return body_(b); }, start);
+      function start(u) {
+        var D = pojmyData(u), order = shuffle(D), oi = 0, score = 0, streak = 0, endAt = Date.now() + T, busy = false;
+        if (D.length < 8) { hub(); return; }
+        main.innerHTML = '<div class="bl"><div class="bl-bar"><i></i></div><div class="bl-q"></div><div class="bl-opts"></div></div>'; hud.textContent = body_(0);
+        /* tri nesprávne možnosti: prednostne z tej istej kapitoly, nikdy nie pojem s takmer rovnakým vysvetlením */
+        function wrong(t) {
+          var head = norm(t.clue).slice(0, 20);
+          function okD(x) { return x !== t && norm(x.clue).slice(0, 20) !== head && !(SYN.indexOf(norm(x.a)) >= 0 && SYN.indexOf(norm(t.a)) >= 0); }
+          var same = shuffle(D.filter(function (x) { return okD(x) && x.kind === t.kind && x.ch === t.ch; })), rest = shuffle(D.filter(function (x) { return okD(x) && x.kind === t.kind && x.ch !== t.ch; }));
+          var o = same.slice(0, 2).concat(rest).slice(0, 3);
+          if (o.length < 3) o = o.concat(shuffle(D.filter(function (x) { return okD(x) && o.indexOf(x) < 0; }))).slice(0, 3);
+          return o;
+        }
+        function tick() {
+          if (over) return; var left = endAt - Date.now(), bar = $('.bl-bar', main); if (!bar) return;
+          $('i', bar).style.transform = 'scaleX(' + Math.max(0, Math.min(1, left / T)).toFixed(4) + ')'; bar.classList.toggle('low', left < 12000);
+          if (left <= 0) { end(); return; } raf = requestAnimationFrame(tick);
+        }
+        function ask() {
+          if (over) return; if (oi >= order.length) { order = shuffle(D); oi = 0; }
+          var t = order[oi++], q = $('.bl-q', main), box = $('.bl-opts', main); if (!q) return; busy = false;
+          q.innerHTML = '<div class="pj-kind">' + (t.kind === 'p' ? 'Kto to je?' : 'Aký je to pojem?') + '</div><div class="pj-clue">' + esc(t.clue) + '</div>';
+          box.innerHTML = '';
+          shuffle([t].concat(wrong(t))).forEach(function (o) {
+            var bt = el('button', 'bl-opt pj', '<span>' + esc(o.a) + '</span>'); bt._t = o;
+            bt.onclick = function () {
+              if (busy || over) return; busy = true;
+              if (o === t) { score++; streak++; bt.classList.add('ok'); Snd.ok(); zap(); if (streak % 5 === 0) { endAt += 5000; toast('Séria ' + streak + '! <b>+5 sekúnd</b>', 1500); } hud.textContent = body_(score); later(ask, 380); }
+              else { streak = 0; endAt -= 4000; bt.classList.add('no'); Snd.bad(); $$('.bl-opt', box).forEach(function (x) { if (x._t === t) x.classList.add('ok'); }); later(ask, 1600); }
+            };
+            box.appendChild(bt);
+          });
+        }
+        function end() {
+          over = true; var rank = score >= 14 ? 3 : score >= 10 ? 2 : score >= 6 ? 1 : 0, key = 'hra:pojmy:' + u.id, best = Math.max(score, store.get(key, 0)); store.set(key, best);
+          finish(g, { rank: rank, big: body_(score), text: rank === 3 ? 'Pojmy máš v malíčku!' : 'Na zlato treba 14 bodov, na striebro 10, na bronz 6.', sub: esc(u.name) + ' · rekord ' + body_(best) });
+        }
+        ask(); tick();
+      }
+      return { stop: function () { over = true; cancelAnimationFrame(raf); } };
     }
 
     K.hry = { open: open, close: close, play: play };
