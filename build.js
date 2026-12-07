@@ -13,6 +13,9 @@ const content = fs.readdirSync(path.join(dir, 'content')).filter(f => f.endsWith
 const tags = content.map(f => '<script src="content/' + f + '"></script>').join('\n');
 const frag = fs.readFileSync(path.join(dir, 'kniha.html'), 'utf8').replace('<!--CONTENT-->', tags);
 fs.writeFileSync(path.join(dir, 'kronika-casu.html'), frag);
+/* Artifact na claude.ai sa publikuje zo súborov: stránka musí byť celý dokument (rovnaká kostra, akú mal doteraz). */
+const SKELET = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+fs.writeFileSync(path.join(dir, 'artifact-index.html'), SKELET + frag + '\n</body></html>\n');
 const v = Date.now().toString(36);
 const local = frag.replace(/(<script src="[^"]+\.js)"/g, '$1?v=' + v + '"');
 const head = [
