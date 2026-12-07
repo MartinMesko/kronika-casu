@@ -10,7 +10,8 @@ for (const f of fs.existsSync(path.join(dir, 'vid')) ? fs.readdirSync(path.join(
 }
 fs.writeFileSync(path.join(dir, 'media.js'), 'KNIHA.media=' + JSON.stringify(media) + ';\n');
 const content = fs.readdirSync(path.join(dir, 'content')).filter(f => f.endsWith('.js')).sort();
-const tags = content.map(f => '<script src="content/' + f + '"></script>').join('\n');
+const ucivo = fs.existsSync(path.join(dir, 'ucivo')) ? fs.readdirSync(path.join(dir, 'ucivo')).filter(f => f.endsWith('.js')).sort() : [];
+const tags = content.map(f => '<script src="content/' + f + '"></script>').concat(ucivo.map(f => '<script src="ucivo/' + f + '"></script>')).join('\n');
 const frag = fs.readFileSync(path.join(dir, 'kniha.html'), 'utf8').replace('<!--CONTENT-->', tags);
 fs.writeFileSync(path.join(dir, 'kronika-casu.html'), frag);
 /* Artifact na claude.ai sa publikuje zo súborov: stránka musí byť celý dokument (rovnaká kostra, akú mal doteraz). */
@@ -49,4 +50,4 @@ if (fs.existsSync(path.join(dir, 'cloud'))) {
   const system = require(path.join(dir, 'pytia-pravidla.js'))(true, false, outline);
   fs.writeFileSync(path.join(dir, 'cloud', 'prompt.js'), '/* Generuje build.js z pytia-pravidla.js a obsahu kapitol. Neupravuj ručne. */\nexport const SYSTEM = ' + JSON.stringify(system) + ';\n');
 }
-console.log('media:', Object.keys(media).length, 'videá:', Object.values(media).filter(m => m.vid).length, 'kapitoly:', content.length);
+console.log('media:', Object.keys(media).length, 'videá:', Object.values(media).filter(m => m.vid).length, 'kapitoly:', content.length, 'lekcie učiva:', ucivo.length);

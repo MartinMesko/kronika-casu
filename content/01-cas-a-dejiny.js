@@ -244,7 +244,7 @@ KNIHA.add({
     },
     {
       "t": "h2",
-      "text": "Thomsen a jeho tri doby"
+      "text": "Thomsen a doby podľa materiálu"
     },
     {
       "t": "p",
@@ -252,7 +252,7 @@ KNIHA.add({
     },
     {
       "t": "p",
-      "text": "Ukázalo sa, že nejde len o poriadok na policiach. Nástroje z **kameňa** sú najstaršie, nástroje zo **železa** najmladšie. Thomsen preto rozdelil pravek na **tri doby** – kamennú, bronzovú a železnú. Každá sa volá podľa materiálu, ktorý ľudia v tej dobe používali."
+      "text": "Ukázalo sa, že nejde len o poriadok na policiach. Nástroje z **kameňa** sú najstaršie, nástroje zo **železa** najmladšie. Thomsen preto podľa učebnice rozdelil pravek v Európe na **štyri doby** – kamennú, medenú, bronzovú a železnú. Každá sa volá podľa hlavnej suroviny, z ktorej sa vtedy vyrábali pracovné nástroje."
     },
     {
       "t": "note",
@@ -262,16 +262,16 @@ KNIHA.add({
     {
       "t": "figure",
       "img": "cas-a-dejiny-1",
-      "caption": "Thomsen v kodanskom múzeu triedil praveké predmety podľa materiálu – na kamenné, bronzové a železné."
+      "caption": "Thomsen v kodanskom múzeu triedil praveké predmety podľa materiálu – na kamenné, medené, bronzové a železné."
     },
     {
       "t": "p",
-      "text": "Neskôr sa Thomsenovo delenie spresnilo. Medzi dobu kamennú a bronzovú sa vkladá **doba medená**, lebo meď ľudia spoznali skôr než bronz. Tak vznikol rad štyroch dôb, ktorý máš zapísaný aj v zošite."
+      "text": "Neskôr vedci Thomsenovo členenie spresnili a prehĺbili. Dnes už mnohí odborníci spájajú medenú, bronzovú a železnú dobu v Európe so **starovekom**. Rad štyroch dôb máš zapísaný aj v zošite."
     },
     {
       "t": "fact",
       "title": "Pozor, chyták",
-      "text": "Na koľko dôb rozdelil Thomsen pravek? Na **tri**: kamennú, bronzovú a železnú. Štvrtá, medená, pribudla až neskôr. Ak sa otázka pýta na dnešné delenie podľa materiálu, odpovedaj štyri doby – tak, ako ich máš v zošite."
+      "text": "Na koľko dôb rozdelil Thomsen pravek? **Učebnica píše štyri**: kamennú, medenú, bronzovú a železnú – tak odpovedaj na olympiáde. Historici dodávajú, že pôvodne išlo o tri doby a medená sa doplnila až neskôr. Zapamätaj si oboje."
     },
     {
       "t": "h2",
@@ -522,7 +522,7 @@ KNIHA.add({
       "items": [
         "Pravek je najstaršie a najdlhšie obdobie dejín: od počiatkov ľudského rodu pred 3 miliónmi rokov po objavenie písma.",
         "Periodizácia delí dejiny na pravek, starovek, stredovek, novovek a modernú dobu; medzníkmi sú významné politické udalosti.",
-        "Ch. J. Thomsen, riaditeľ múzea v Kodani, roztriedil praveké predmety podľa materiálu a rozdelil pravek na tri doby: kamennú, bronzovú a železnú. Medená doba sa doplnila neskôr.",
+        "Ch. J. Thomsen, riaditeľ múzea v Kodani, roztriedil praveké predmety podľa materiálu a rozdelil pravek na doby kamennú, medenú, bronzovú a železnú – tak to píše učebnica.",
         "Kamenná doba: paleolit (staršia), mezolit (stredná), neolit (mladšia). Medená doba: eneolit alebo chalkolit. Železná doba: halštat (staršia) a latén (mladšia).",
         "Podľa tabuľky v učebnici sa pravek končí okolo 3,5 tis. pred Kr. a starovek v roku 476.",
         "Chronológia je usporiadanie dejín podľa času, geológia je veda o stavbe a vývoji Zeme.",
@@ -539,7 +539,7 @@ KNIHA.add({
         },
         {
           "q": "Kto bol Ch. J. Thomsen?",
-          "a": "Dánsky archeológ, riaditeľ múzea v Kodani. Praveké predmety roztriedil podľa materiálu a pravek rozdelil na dobu kamennú, bronzovú a železnú."
+          "a": "Dánsky archeológ, riaditeľ múzea v Kodani. Praveké predmety roztriedil podľa materiálu a pravek rozdelil na dobu kamennú, medenú, bronzovú a železnú."
         },
         {
           "q": "Paleolit",
@@ -626,15 +626,15 @@ KNIHA.add({
           "why": "Thomsen bol dánsky archeológ a riaditeľ múzea v Kodani."
         },
         {
-          "q": "Na ktoré tri doby rozdelil Thomsen pravek?",
+          "q": "Na ktoré doby rozdelil Thomsen pravek podľa učebnice?",
           "options": [
-            "kamennú, medenú a železnú",
-            "kamennú, bronzovú a železnú",
-            "medenú, bronzovú a železnú",
+            "pravek, starovek a stredovek",
+            "kamennú, medenú, bronzovú a železnú",
+            "staršiu, strednú a mladšiu",
             "paleolit, mezolit a neolit"
           ],
           "answer": 1,
-          "why": "Medená doba sa medzi kamennú a bronzovú vložila až neskôr."
+          "why": "Učebnica (s. 4) uvádza štyri doby podľa hlavnej suroviny na výrobu nástrojov. Historici dodávajú, že medená doba sa doplnila neskôr."
         },
         {
           "q": "Ako sa odborne nazýva staršia kamenná doba?",
@@ -760,7 +760,7 @@ KNIHA.add({
         {
           "q": "Kto bol Andrej Kmeť?",
           "options": [
-            "dánsky archeológ, ktorý rozdelil pravek na tri doby",
+            "dánsky archeológ, ktorý rozdelil pravek podľa materiálu nástrojov",
             "francúzsky spisovateľ",
             "slovenský národopisec a botanik, priekopník archeológie u nás",
             "grécky historik"

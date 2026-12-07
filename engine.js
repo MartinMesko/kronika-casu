@@ -19,12 +19,13 @@
     uvod: { name: 'Úvod', color: '#3b4a7a' }, pravek: { name: 'Pravek', color: '#a04a1c' },
     kovy: { name: 'Doba kovov', color: '#2a6f61' }, orient: { name: 'Starý Orient', color: '#1d4f9a' },
     azia: { name: 'Ázia', color: '#a1263c' }, grecko: { name: 'Grécko', color: '#0e6585' },
-    final: { name: 'Skúška', color: '#7a5a14' }
+    final: { name: 'Skúška', color: '#7a5a14' }, olymp: { name: 'Olympiáda', color: '#5b2a86' }
   };
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var chapters = K.chapters.slice().sort(function (a, b) { return a.order - b.order; });
+  var lekcie = (K.ucivo || []).slice().sort(function (a, b) { return a.order - b.order; }), olStart = null;
   var scene = $('#scene'), stage = $('#stage'), shift = $('#shift'), book = $('#book'), leavesEl = $('#leaves'),
     measure = $('#measure'), tabsEl = $('#tabs'), chipsEl = $('#chips');
   var seq = [], leaves = [], cur = 0, side = 'R', single = false, pw = 0, ph = 0, L = 0;
@@ -290,6 +291,22 @@
     });
     return out.concat(f.done());
   }
+  /* lekcia učiva na olympiádu (ucivo/*.js): úvodná strana ako pri kapitole, potom len statické bloky */
+  function lessonPages(l, li) {
+    var OL = K.olympiada, o = OL ? OL.okruhy.filter(function (x) { return x.id === l.okruh; })[0] : null;
+    var op = mkPage({ era: 'olymp', title: l.title, bare: true, cls: 'opener' }), pin = $('.page-in', op.el);
+    pin.appendChild(mediaBox(l.img, 'op-media', l.title)); pin.appendChild(el('div', 'op-veil'));
+    pin.appendChild(el('div', 'op-text', '<div class="op-num">★ OLYMPIÁDA · LEKCIA ' + (li + 1) + ' Z ' + lekcie.length + '</div><h2 class="op-title">' + fmt(l.title) + '</h2>' +
+      '<div class="op-sub">' + (o ? esc(o.nazov) + ' · ' : '') + 'učebnica ' + esc(l.strany || '') + '</div>' + (l.lead ? '<p class="op-lead">' + fmt(l.lead) + '</p>' : '')));
+    var f = Flow(function () { return mkPage({ era: 'olymp', title: l.title, left: '★ ' + String(l.strany || 'Olympiáda').replace(/ /g, ' ') }); });
+    (l.blocks || []).forEach(function (b) {
+      try {
+        if (R[b.t]) f.add(R[b.t](b));
+        else if (S[b.t] && b.items && b.items.length) f.addSplit(S[b.t](b));
+      } catch (e) { if (window.console) console.warn('lekcia', l.id, b.t, e); }
+    });
+    return [op].concat(f.done());
+  }
   function allTerms() {
     var a = []; chapters.forEach(function (ch) { ch.blocks.forEach(function (b) { if (b.t === 'terms') b.items.forEach(function (it) { a.push(it); }); }); });
     return a;
@@ -345,6 +362,11 @@
     /* toc (placeholders first) */
     var tocRows = [], tf = Flow(function () { return mkPage({ title: 'Obsah' }); });
     tf.add(el('h2', 'b-h2', 'Obsah'));
+    var rowOl = null;
+    if (lekcie.length) {
+      var eO = el('div', 'toc-era', 'Olympiáda'); eO.style.setProperty('--era', ERAS.olymp.color); tf.add(eO);
+      rowOl = el('button', 'toc-row', '<span class="n">★</span><span class="t">Učivo na olympiádu – ' + lekcie.length + ' lekcií</span><span class="d"></span><span class="pg">000</span>'); rowOl.style.setProperty('--era', ERAS.olymp.color); tf.add(rowOl);
+    }
     var lastEra = null;
     var rowHry = null;
     chapters.forEach(function (ch, i) {
@@ -367,6 +389,39 @@
     tocPage = seq.length; seq = seq.concat(tf.done());
 
     function alignLeft(make) { if (!single && seq.length % 2 === 0) seq.push(make()); }
+    /* učivo na olympiádu: len to, čo je v učebnici na stranách z propozícií; vlastná záložka */
+    olStart = null; var olRows = [];
+    if (lekcie.length) {
+      var olO = (K.olympiada && K.olympiada.okruhy) || [];
+      alignLeft(function () { var m = mkPage({ era: 'olymp', title: '' }); $('.flow', m.el).innerHTML = '<div class="motto"><div><blockquote>Repetitio est mater studiorum<cite>LATINSKÉ PRÍSLOVIE</cite></blockquote><p>„Opakovanie je matka múdrosti.“ Na ďalších stranách je len to, čo bude na olympiáde.</p></div></div>'; return m; });
+      var so = mkPage({ era: 'olymp', bare: true, cls: 'opener', title: 'Učivo na olympiádu' }), sin = $('.page-in', so.el);
+      sin.appendChild(mediaBox('final-0', 'op-media', 'Olympia')); sin.appendChild(el('div', 'op-veil'));
+      sin.appendChild(el('div', 'op-text', '<div class="op-num">★ ' + esc(((K.olympiada && K.olympiada.kolo) || 'Olympiáda').toUpperCase()) + '</div><h2 class="op-title">Učivo na olympiádu</h2>' +
+        '<div class="op-sub">Len to, z čoho sa pripravujú úlohy</div>' +
+        (olO.length ? '<ul class="op-okruhy">' + olO.map(function (o) { return '<li><b>' + esc(o.nazov) + '</b>' + (o.pod ? ' – ' + esc(o.pod) : '') + ' <i>' + esc(o.strany) + '</i></li>'; }).join('') + '</ul>' : '') +
+        '<p class="op-lead">Presne podľa učebnice, strana po strane. Bez rozšírení, bez hier.</p>'));
+      olStart = seq.length; seq.push(so); if (rowOl) rowOl.dataset.go = olStart;
+      var lf = Flow(function () { return mkPage({ era: 'olymp', title: 'Učivo na olympiádu', left: 'Olympiáda' }); });
+      lf.add(el('h2', 'b-h2', 'Čo bude na olympiáde'));
+      lf.add(el('p', 'b-p lead', 'Všetko učivo z dvoch okruhov okresného kola, lekcia po lekcii podľa strán učebnice. Čo je zvýraznené, treba vedieť naspamäť.'));
+      var groups = olO.length ? olO.map(function (o) { return { name: o.nazov + ' · ' + o.strany, list: lekcie.filter(function (l) { return l.okruh === o.id; }) }; }) : [{ name: 'Lekcie', list: lekcie }];
+      groups.forEach(function (g) {
+        if (!g.list.length) return;
+        var ge = el('div', 'toc-era', esc(g.name)); ge.style.setProperty('--era', ERAS.olymp.color); lf.add(ge);
+        g.list.forEach(function (l) {
+          var row = el('button', 'toc-row', '<span class="n">' + (lekcie.indexOf(l) + 1) + '</span><span class="t">' + fmt(l.title) + '</span><span class="d"></span><span class="ol-s">' + esc(l.strany || '') + '</span><span class="pg">000</span>');
+          row.style.setProperty('--era', ERAS.olymp.color); lf.add(row); l._row = row; olRows.push(row);
+        });
+      });
+      seq = seq.concat(lf.done());
+      var lP = lekcie.map(lessonPages);
+      lekcie.forEach(function (l, i) { l._start = seq.length; if (l._row) l._row.dataset.go = l._start; seq = seq.concat(lP[i]); });
+      var oc = mkPage({ era: 'olymp', title: 'Učivo na olympiádu', left: 'Olympiáda' });
+      $('.flow', oc.el).innerHTML = '<h2 class="b-h2">Máš to prejdené</h2><p class="b-p">To je všetko učivo z oboch okruhov. Teraz si over, čo z neho vieš: skúška losuje otázky len z týchto strán učebnice.</p>' +
+        '<div class="ol-next"><button class="btn" data-a="exam">Veľká skúška olympionika</button>' + (K.hry ? '<button class="btn ghost" data-a="hry">Hry na olympiádu</button>' : '') + '</div><p class="b-p lead">Veľa šťastia!</p>';
+      $$('.ol-next button', oc.el).forEach(function (bt) { bt.onclick = function (e) { e.stopPropagation(); Snd.tap(); if (bt.dataset.a === 'exam') go(examPage); else K.hry.open('ol'); }; });
+      seq.push(oc);
+    }
     chapters.forEach(function (ch, i) {
       alignLeft(function () {
         var prev = chapters[i - 1], terms = prev ? chTerms(prev) : [];
@@ -450,7 +505,7 @@
     /* numbers, toc */
     seq.forEach(function (pg, i) { pg.idx = i; var f = $('.folio', pg.el); if (f) f.textContent = i; });
     if (rowHry) { for (var hi = 0; hi < seq.length; hi++) if ($('[data-hub="bo"]', seq[hi].el)) { rowHry.dataset.go = hi; break; } }
-    tocRows.concat([rowTl, rowExam, rowGl, rowHry, rowHryOl]).forEach(function (row) { if (!row) return; var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
+    tocRows.concat([rowTl, rowExam, rowGl, rowHry, rowHryOl, rowOl], olRows).forEach(function (row) { if (!row) return; var g = row.dataset.go; if (g != null) { $('.pg', row).textContent = g; row.onclick = function () { go(+g); }; } });
     measure.innerHTML = '';
 
     /* mount leaves */
@@ -464,6 +519,7 @@
        The gold tab opens the games (registered by games.js). */
     var tabDefs = [], seenE = {};
     chapters.forEach(function (ch) { if (seenE[ch.era]) return; seenE[ch.era] = 1; tabDefs.push({ label: ERAS[ch.era].name, color: ERAS[ch.era].color, era: ch.era, run: function () { go(ch._start); } }); });
+    if (olStart != null) tabDefs.unshift({ label: '★ Olympiáda', color: ERAS.olymp.color, era: 'olymp', title: 'Učivo na olympiádu', run: function () { go(olStart); } });
     tabDefs.push({ label: 'Skúška', color: ERAS.final.color, era: 'final', run: function () { go(examPage); } });
     var hryDef = K.hry ? { label: 'ϟ Hry', cls: 'hry', title: 'Hry', run: function () { Snd.tap(); K.hry.open(); } } : null;
     function fillTabs(host, defs) {
@@ -571,7 +627,7 @@
     var t = pg.title || other.title || 'Kronika času';
     $('#w-t').textContent = (cur === 0 ? 'Kronika času' : t) + (cur > 0 && cur < L ? '  ·  s. ' + v.join('–') : '');
     $('#prog i').style.width = (100 * cur / L).toFixed(1) + '%';
-    var era = (pg.ch >= 0 || pg.era === 'final') ? pg.era : null;
+    var era = (pg.ch >= 0 || pg.era === 'final' || pg.era === 'olymp') ? pg.era : null;
     $$('button', tabsEl).forEach(function (b) { b.classList.toggle('cur', b.dataset.era === era); });
     if (chipsEl) {
       $$('button', chipsEl).forEach(function (b) {

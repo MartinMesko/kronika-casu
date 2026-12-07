@@ -32,6 +32,7 @@ Ochrana pred cudzím používaním: rodinný kód, odpovede len pre stránku `ma
 ## Úpravy
 
 - `content/*.js` – kapitoly (formát v `SCHEMA.md`)
+- `ucivo/*.js` – záložka Olympiáda: lekcie učiva len z učebnice (s. 4–38) podľa okruhov olympiády, bez rozšírení a hier (formát v `UCIVO.md`)
 - `kniha.html` – vzhľad a kostra stránky, `engine.js` – motor knihy
 - `bohovia.js` – údaje o 14 bohoch, `games.js` – galéria bohov a hry: o bohoch (pexeso, Kto som?, Blesky z Olympu, Rodina bohov) a na olympiádu (Skok cez rieku času – tri rieky: udalosti z blokov `dates` s krátkym názvom `short`, dvojice z blokov `match` a otázky kvízov s krátkymi odpoveďami; Výstup na Olymp z otázok kvízov, Čo bolo skôr? z blokov `dates`, Lovec pojmov z blokov `terms` a `people` bez všeobecných slov; okruhy berú z `olympiada.js`)
 - `node check.js` – kontrola kapitol, `node build.js` – zostaví `index.html`, `media.js` a `manifest.webmanifest`
