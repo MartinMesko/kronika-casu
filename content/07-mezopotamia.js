@@ -109,16 +109,16 @@ KNIHA.add({
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
       {"date": "3500 – 2000 pred Kr.", "text": "Sumer (podľa tabuľky v učebnici); koncom 4. tisícročia pred Kr. už majú Sumeri bohatú mestskú kultúru"},
-      {"date": "okolo 2300 pred Kr.", "text": "Sargon Akkadský spája Mezopotámiu do prvej veľkej ríše"},
+      {"date": "okolo 2300 pred Kr.", "short": "Ríša Sargona Akkadského", "text": "Sargon Akkadský spája Mezopotámiu do prvej veľkej ríše"},
       {"date": "2000 – 540 pred Kr.", "text": "Babylon (podľa tabuľky v učebnici)"},
       {"date": "2000 – 1200 pred Kr.", "text": "Chetiti (podľa tabuľky v učebnici)"},
       {"date": "2000 – 332 pred Kr.", "text": "Feničania (podľa tabuľky v učebnici)"},
-      {"date": "18. storočie pred Kr.", "text": "v Babylone vládne Chammurapi a dáva spísať zákonník"},
-      {"date": "1274 pred Kr.", "text": "bitka pri Kadeši medzi Egypťanmi a Chetitmi, skončila sa nerozhodne"},
-      {"date": "1258 pred Kr.", "text": "mierová zmluva Egypťanov a Chetitov na striebornej tabuľke (v niektorých knihách nájdeš rok 1259 pred Kr.)"},
-      {"date": "okolo 1200 pred Kr.", "text": "vpád morských národov, zánik Chetitskej ríše"},
-      {"date": "539 pred Kr.", "text": "Babylon dobyli Peržania (učebnica zaokrúhľuje na rok 540 pred Kr.)"},
-      {"date": "332 pred Kr.", "text": "fenické mestá si podmanil Alexander Veľký – týmto rokom končí Feničanov učebnica"}
+      {"date": "18. storočie pred Kr.", "short": "Chammurapiho zákonník", "text": "v Babylone vládne Chammurapi a dáva spísať zákonník"},
+      {"date": "1274 pred Kr.", "short": "Bitka pri Kadeši", "text": "bitka pri Kadeši medzi Egypťanmi a Chetitmi, skončila sa nerozhodne"},
+      {"date": "1258 pred Kr.", "short": "Mier Egypťanov a Chetitov", "text": "mierová zmluva Egypťanov a Chetitov na striebornej tabuľke (v niektorých knihách nájdeš rok 1259 pred Kr.)"},
+      {"date": "okolo 1200 pred Kr.", "short": "Zánik Chetitskej ríše", "text": "vpád morských národov, zánik Chetitskej ríše"},
+      {"date": "539 pred Kr.", "short": "Peržania dobyli Babylon", "text": "Babylon dobyli Peržania (učebnica zaokrúhľuje na rok 540 pred Kr.)"},
+      {"date": "332 pred Kr.", "short": "Alexander dobyl Feníciu", "text": "fenické mestá si podmanil Alexander Veľký – týmto rokom končí Feničanov učebnica"}
     ]},
     {"t": "people", "title": "Osobnosti a postavy", "items": [
       {"name": "Chammurapi", "role": "babylonský kráľ", "text": "V 18. storočí pred Kr. priviedol Babylon k najväčšej sláve a dal spísať slávny zákonník."},

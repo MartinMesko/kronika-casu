@@ -76,13 +76,13 @@ KNIHA.add({
     ]},
     {"t": "dates", "title": "Dôležité letopočty", "items": [
       {"date": "približne 3 mil. – 8 tis. pred Kr.", "text": "paleolit – obdobie, v ktorom prebehla antropogenéza"},
-      {"date": "pred takmer 3 mil. rokov", "text": "žila Lucy, australopitek z Hadaru"},
-      {"date": "1809", "text": "narodil sa Charles Darwin"},
-      {"date": "1856", "text": "objav kostí neandertálca v údolí Neandertal v Nemecku"},
-      {"date": "1859", "text": "Darwin uverejnil evolučnú teóriu (výpisky chybne uvádzajú rok 1895)"},
-      {"date": "1882", "text": "zomrel Charles Darwin"},
-      {"date": "1974", "text": "americko-etiópska expedícia objavila v Hadare kostru Lucy"},
-      {"date": "2003", "text": "objav druhu Homo floresiensis na ostrove Flores"}
+      {"date": "pred takmer 3 mil. rokov", "short": "Žila Lucy", "text": "žila Lucy, australopitek z Hadaru"},
+      {"date": "1809", "short": "Narodil sa Darwin", "text": "narodil sa Charles Darwin"},
+      {"date": "1856", "short": "Objav neandertálca", "text": "objav kostí neandertálca v údolí Neandertal v Nemecku"},
+      {"date": "1859", "short": "Darwinova evolučná teória", "text": "Darwin uverejnil evolučnú teóriu (výpisky chybne uvádzajú rok 1895)"},
+      {"date": "1882", "short": "Zomrel Darwin", "text": "zomrel Charles Darwin"},
+      {"date": "1974", "short": "Objav kostry Lucy", "text": "americko-etiópska expedícia objavila v Hadare kostru Lucy"},
+      {"date": "2003", "short": "Objav „hobita“ z Floresu", "text": "objav druhu Homo floresiensis na ostrove Flores"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Charles Robert Darwin (1809 – 1882)", "role": "britský prírodovedec", "text": "Zakladateľ evolučnej teórie, podľa ktorej sa život vyvíja od nižších foriem k vyšším."}

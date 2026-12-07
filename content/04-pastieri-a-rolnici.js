@@ -94,9 +94,9 @@ KNIHA.add({
     {"t": "fact", "title": "Na Slovensku", "text": "**Venuša z Nitrianskeho Hrádku** pri Šuranoch je hlinená soška sediacej ženy bez rúk. Patrí k najvýznamnejším neolitickým nálezom v strednej Európe. Jej podobu niesla bývalá slovenská dvojkorunová minca."},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 10 000 pred Kr.", "text": "začiatok neolitickej revolúcie v úrodnom polmesiaci"},
-      {"date": "okolo 6000 pred Kr.", "text": "začiatok neolitu – mladšej kamennej doby (podľa učebnice)"},
-      {"date": "okolo 3500 pred Kr.", "text": "koniec neolitu a praveku, začína sa medená doba"}
+      {"date": "okolo 10 000 pred Kr.", "short": "Neolitická revolúcia", "text": "začiatok neolitickej revolúcie v úrodnom polmesiaci"},
+      {"date": "okolo 6000 pred Kr.", "short": "Začiatok neolitu", "text": "začiatok neolitu – mladšej kamennej doby (podľa učebnice)"},
+      {"date": "okolo 3500 pred Kr.", "short": "Začiatok medenej doby", "text": "koniec neolitu a praveku, začína sa medená doba"}
     ]},
     {"t": "remember", "title": "Zapamätaj si", "items": [
       "Neolit je mladšia kamenná doba (6000 – 3500 pred Kr.). Z lovcov a zberačov sa stali roľníci a pastieri – túto zmenu voláme neolitická revolúcia.",

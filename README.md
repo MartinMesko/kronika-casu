@@ -1,6 +1,6 @@
 # Kronika času
 
-Interaktívna učebnica dejepisu (pravek a starovek) v podobe 3D knihy: 14 kapitol, živé obrazy, kartičky, kvízy, veľká skúška podľa okruhov dejepisnej olympiády a sedem hier: tri na otázky z olympiády (Výstup na Olymp, Čo bolo skôr?, Lovec pojmov) a štyri o gréckych bohoch (Hry z Olympu).
+Interaktívna učebnica dejepisu (pravek a starovek) v podobe 3D knihy: 14 kapitol, živé obrazy, kartičky, kvízy, veľká skúška podľa okruhov dejepisnej olympiády a osem hier: štyri na otázky z olympiády (Skok cez rieku času, Výstup na Olymp, Čo bolo skôr?, Lovec pojmov) a štyri o gréckych bohoch (Hry z Olympu).
 
 Čítanie: https://martinmesko.github.io/kronika-casu/
 
@@ -33,5 +33,5 @@ Ochrana pred cudzím používaním: rodinný kód, odpovede len pre stránku `ma
 
 - `content/*.js` – kapitoly (formát v `SCHEMA.md`)
 - `kniha.html` – vzhľad a kostra stránky, `engine.js` – motor knihy
-- `bohovia.js` – údaje o 14 bohoch, `games.js` – galéria bohov a hry: o bohoch (pexeso, Kto som?, Blesky z Olympu, Rodina bohov) a na olympiádu (Výstup na Olymp z otázok kvízov, Čo bolo skôr? z blokov `dates`, Lovec pojmov z blokov `terms` a `people`; okruhy berú z `olympiada.js`)
+- `bohovia.js` – údaje o 14 bohoch, `games.js` – galéria bohov a hry: o bohoch (pexeso, Kto som?, Blesky z Olympu, Rodina bohov) a na olympiádu (Skok cez rieku času – tri rieky: udalosti z blokov `dates` s krátkym názvom `short`, dvojice z blokov `match` a otázky kvízov s krátkymi odpoveďami; Výstup na Olymp z otázok kvízov, Čo bolo skôr? z blokov `dates`, Lovec pojmov z blokov `terms` a `people` bez všeobecných slov; okruhy berú z `olympiada.js`)
 - `node check.js` – kontrola kapitol, `node build.js` – zostaví `index.html`, `media.js` a `manifest.webmanifest`

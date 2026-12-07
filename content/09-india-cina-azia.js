@@ -82,7 +82,7 @@ KNIHA.add({
       {"term": "úžina", "def": "Úzky morský prieliv medzi dvoma pevninami, napríklad Bospor a Dardanely."}
     ]},
     {"t": "fact", "title": "Tip na olympiádu", "text": "Svetadiel a kontinent nie je to isté. Európa a Ázia sú dva svetadiely, ale spolu tvoria jediný kontinent – Euráziu. A keď prekročíš dátumovú hranicu, dátum sa posunie o jeden deň."},
-    {"t": "match", "title": "Kade vedú hranice Ázie", "prompt": "Spoj, čo k sebe patrí", "pairs": [
+    {"t": "match", "nad": true, "title": "Kade vedú hranice Ázie", "prompt": "Spoj, čo k sebe patrí", "pairs": [
       ["Ural", "pohorie na hranici s Európou"],
       ["Suezský prieplav", "hranica Ázie s Afrikou"],
       ["Beringov prieliv", "hranica Ázie s Amerikou"],
@@ -130,12 +130,12 @@ KNIHA.add({
     ]},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 1800 pred Kr.", "text": "do Indie prenikajú indoeurópske kmene a delia spoločnosť do štyroch tried"},
-      {"date": "221 pred Kr.", "text": "Čchin Š’-chuang-ti zjednotil Čínu a stal sa prvým cisárom"},
-      {"date": "13. storočie", "text": "Marco Polo cestuje po súši až do Číny"},
-      {"date": "14. storočie", "text": "Arab Ibn Battúta prechádza veľkú časť Ázie"},
-      {"date": "15. storočie", "text": "Vasco da Gama dopláva okolo Afriky do Indie (1498)"},
-      {"date": "16. storočie", "text": "výprava Fernãa de Magalhãesa ako prvá oboplávala svet (1519 – 1522)"}
+      {"date": "okolo 1800 pred Kr.", "short": "Indoeurópania v Indii", "text": "do Indie prenikajú indoeurópske kmene a delia spoločnosť do štyroch tried"},
+      {"date": "221 pred Kr.", "short": "Prvý čínsky cisár", "text": "Čchin Š’-chuang-ti zjednotil Čínu a stal sa prvým cisárom"},
+      {"date": "13. storočie", "short": "Cesta Marca Pola", "text": "Marco Polo cestuje po súši až do Číny"},
+      {"date": "14. storočie", "short": "Cesty Ibn Battútu", "text": "Arab Ibn Battúta prechádza veľkú časť Ázie"},
+      {"date": "15. storočie", "short": "Vasco da Gama v Indii", "text": "Vasco da Gama dopláva okolo Afriky do Indie (1498)"},
+      {"date": "16. storočie", "short": "Prvá plavba okolo sveta", "text": "výprava Fernãa de Magalhãesa ako prvá oboplávala svet (1519 – 1522)"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Budha", "role": "zakladateľ budhizmu", "text": "Indický mudrc, ktorého učenie sa rozšírilo po celej Ázii; jeho meno znamená „Prebudený“."},

@@ -255,7 +255,7 @@ KNIHA.add({
           "text": "život filozofa Platóna"
         },
         {
-          "date": "385 pred Kr.",
+          "date": "385 pred Kr.", "short": "Platónova Akadémia",
           "text": "Platón zakladá filozofickú školu Akadémia"
         },
         {
@@ -267,19 +267,19 @@ KNIHA.add({
           "text": "život Filipa II. Macedónskeho"
         },
         {
-          "date": "338 pred Kr.",
+          "date": "338 pred Kr.", "short": "Vznik Korintského spolku",
           "text": "Macedónci násilím zjednocujú grécke štáty, vzniká Korintský spolok"
         },
         {
-          "date": "336 pred Kr.",
+          "date": "336 pred Kr.", "short": "Vražda Filipa II.",
           "text": "Filip II. je zavraždený, nastupuje Alexander"
         },
         {
-          "date": "323 pred Kr.",
+          "date": "323 pred Kr.", "short": "Smrť Alexandra Macedónskeho",
           "text": "Alexander Macedónsky zomiera v Babylone"
         },
         {
-          "date": "1977",
+          "date": "1977", "short": "Nález hrobu Filipa II.",
           "text": "archeológovia nachádzajú hrob Filipa II."
         }
       ]

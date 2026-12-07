@@ -224,7 +224,67 @@
     /* lovec pojmov */
     '.pj-kind{font-family:var(--f-caps);font-size:.74em;letter-spacing:.14em;color:#e9d7a6;text-shadow:0 1px 6px #000}',
     '.pj-clue{background:#f4ead2;color:#2a2018;border-radius:.9em;padding:.85em 1em;box-shadow:0 8px 22px #0009;font-size:1.1em;line-height:1.35;max-width:30em;text-align:left;animation:arRise .35s both}',
-    '#arena .bl-opt.pj{padding:.5em .8em;border-radius:.8em;justify-content:center;text-align:center;line-height:1.2;letter-spacing:.03em}'
+    '#arena .bl-opt.pj{padding:.5em .8em;border-radius:.8em;justify-content:center;text-align:center;line-height:1.2;letter-spacing:.03em}',
+    /* skok cez rieku času */
+    '#arena.rk-on .ar-bg::after{background:linear-gradient(180deg,#0a1428a6 0%,#0a142840 26%,#0a142833 62%,#0a1428c7 100%)}',
+    '.gh-tile.g-rieka .gh-img img{object-position:50% 22%}',
+    '.rk{width:min(100%,36em);height:100%;display:grid;gap:.45em;grid-template-rows:auto minmax(0,1fr) auto}',
+    '.rk-banner{background:#f4ead2;color:#2a2018;border-radius:.8em;padding:.5em .8em .55em;box-shadow:0 6px 18px #0008;display:grid;gap:.2em;align-content:start;min-height:7.4em}',
+    '.rk-banner .ar-sub{color:#7a6a4d;font-size:.66em}',
+    '.rk-task{font-size:1.02em;line-height:1.22}',
+    '.rk-task b{color:#0e3d55}',
+    '.rk-note{font-size:.84em;line-height:1.22;color:#5a4a30;border-top:1px solid #cdb98a;padding-top:.25em;min-height:1.3em}',
+    '.rk-note.bad{color:#9a3020}',
+    '.rk-board{position:relative;min-height:0;overflow:hidden;border-radius:.6em;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%);mask-image:linear-gradient(180deg,transparent 0,#000 15%)}',
+    '.rk-world{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,.7,.3,1);will-change:transform}',
+    '#arena .rk-stone{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0;margin:0;line-height:0;cursor:default;-webkit-tap-highlight-color:transparent;transition:opacity .4s,filter .4s}',
+    '#arena .rk-stone.on{cursor:pointer}',
+    '.rk-in{position:relative;display:block;animation:rkFloat 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}',
+    '.rk-in img{width:100%;display:block;filter:drop-shadow(0 .5em .35em #04101f99)}',
+    '@keyframes rkFloat{50%{transform:translateY(3px)}}',
+    '.rk-lab{position:absolute;left:8%;right:8%;top:5%;height:60%;display:grid;place-content:center;justify-items:center;text-align:center;color:#2a2018;font-family:var(--f-body);font-weight:700;line-height:1.06;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}',
+    '.rk-lab.l2{font-size:.9em}.rk-lab.l3{font-size:.8em}',
+    '.rk-lab small{display:block;font-weight:400;font-size:.82em;color:#0e5570;margin-top:.15em;line-height:1.05}',
+    '.rk-lab.inf{font-size:.82em}.rk-lab.inf.l3{font-size:.72em}',
+    '.rk-stone.cur .rk-lab,.rk-stone.cur .rk-lab.l2,.rk-stone.cur .rk-lab.l3{top:auto;bottom:1%;left:3%;right:3%;height:auto;font-size:.74em;background:#f4ead2f5;border-radius:.6em;padding:.3em .45em;box-shadow:0 2px 8px #0007,inset 0 0 0 1px #cdb98a}',
+    '.rk-stone.cur .rk-lab:empty{display:none}',
+    '.rk-stone.far{opacity:.72}.rk-stone.far .rk-lab{visibility:hidden}',
+    '.rk-stone.off{opacity:.5;filter:saturate(.5)}',
+    '.rk-stone.safe .rk-in img{filter:drop-shadow(0 0 .5em #ffe58a) drop-shadow(0 .5em .35em #04101f99)}',
+    '.rk-stone.hint .rk-in{animation:rkHint .8s ease-in-out infinite}',
+    '@keyframes rkHint{50%{transform:translateY(-5px);filter:drop-shadow(0 0 .7em #fff3b0)}}',
+    '.rk-stone.land .rk-in{animation:rkBob .5s ease-out}',
+    '@keyframes rkBob{35%{transform:translateY(7px)}70%{transform:translateY(-2px)}}',
+    '.rk-stone.sink{pointer-events:none;animation:rkSink .75s ease-in forwards}',
+    '@keyframes rkSink{to{transform:translateX(-50%) translateY(1.6em) scale(.78);opacity:0}}',
+    '.rk-ring{position:absolute;aspect-ratio:2.6;border:2px solid #ffffffb8;border-radius:50%;transform:translateX(-50%) scale(.5);pointer-events:none;animation:rkRing .9s ease-out forwards}',
+    '.rk-ring.b{animation-delay:.18s;opacity:0}',
+    '@keyframes rkRing{from{opacity:.9}to{transform:translateX(-50%) scale(1.5);opacity:0}}',
+    '.rk-hero{position:absolute;z-index:300;transform:translateX(-50%);pointer-events:none;transition:opacity .3s}',
+    '.rk-hop{position:relative;display:block;width:100%;height:100%}',
+    '.rk-hop img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 .3em .3em #04101f80)}',
+    '.rk-hop img.b{height:87%}.rk-hop img.c{height:124%}',
+    '.rk-hero:not(.air):not(.joy) img.a,.rk-hero.air img.b,.rk-hero.joy img.c{opacity:1}',
+    '.rk-hero.air .rk-hop{animation:rkHop .52s linear}',
+    '@keyframes rkHop{0%{transform:translateY(0) scale(.94,1.06);animation-timing-function:cubic-bezier(.15,.6,.4,1)}50%{transform:translateY(calc(var(--hop,60px)*-1)) scale(1);animation-timing-function:cubic-bezier(.6,0,.85,.4)}100%{transform:translateY(0) scale(1.05,.95)}}',
+    '.rk-hero.idle .rk-hop{animation:rkIdle 2.6s ease-in-out infinite}',
+    '@keyframes rkIdle{50%{transform:translateY(-2px) scale(1,1.015)}}',
+    '.rk-hero.joy .rk-hop{animation:rkJoy .6s ease-in-out infinite}',
+    '@keyframes rkJoy{50%{transform:translateY(-.5em)}}',
+    '.rk-hero.fall{opacity:0}.rk-hero.fall .rk-hop{transition:transform .55s ease-in;transform:translateY(1.6em) scale(.7)}',
+    '.rk-hero.back{animation:rkBack .5s ease-out}',
+    '@keyframes rkBack{from{opacity:0}}',
+    '.rk-bank{position:absolute;left:-6%;right:-6%;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(180deg,#7da04a,#4f7a33 45%,#35592a);box-shadow:inset 0 .35em 0 #c9d98a,0 -.2em 1.2em #04101f66;display:grid;justify-items:center;align-content:start;padding-top:.5em}',
+    '.rk-bank span{font-family:var(--f-caps);letter-spacing:.2em;font-size:.72em;color:#f4f0c8;text-shadow:0 1px 4px #0008}',
+    '.rk-panel{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:.55em;text-align:center;padding:.8em;background:#0a1428d9;border-radius:.6em;animation:arRise .45s both}',
+    '.rk-panel h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.6em;line-height:1.1;color:#ffe6a6}',
+    '.rk-panel p{margin:0;max-width:26em;line-height:1.3}',
+    '.rk-path{list-style:none;margin:0;padding:0;display:grid;gap:.12em;font-size:.84em;line-height:1.2;text-align:left}',
+    '.rk-path li{display:grid;grid-template-columns:8.6em 1fr;gap:.6em}.rk-path i{font-style:normal;color:#ffe6a6;text-align:right}',
+    '.rk-foot{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:2.9em}',
+    '.rk-lives{display:inline-flex;gap:.4em;align-items:center}',
+    '.rk-lives i{width:1.45em;height:1.45em;border-radius:50%;border:.26em solid #e9c860;border-top-color:transparent;box-shadow:0 0 10px #ffd76a88,inset 0 0 0 1px #8a6a1a;transform:rotate(0deg);transition:opacity .4s,filter .4s,transform .4s}',
+    '.rk-lives i.off{opacity:.28;filter:grayscale(1);box-shadow:none;transform:scale(.8)}'
   ].join('\n');
 
   (K.plugins = K.plugins || []).push(function (A) {
@@ -279,7 +339,7 @@
     /* b.group: 'ol' = hry na otázky z olympiády, inak hry o bohoch */
     A.W.games = function (b) {
       var gid = b.group === 'ol' && UNITS.length ? 'ol' : 'bo', ol = gid === 'ol';
-      var root = A.shell('Hry', b.title || (ol ? 'Hry na olympiádu' : 'Hry z Olympu'), ol ? 'Tri hry na otázky, letopočty a pojmy z okruhov olympiády. Otvoria sa na celú obrazovku.' : 'Štyri hry o gréckych bohoch. Otvoria sa na celú obrazovku.'), body = root.body;
+      var root = A.shell('Hry', b.title || (ol ? 'Hry na olympiádu' : 'Hry z Olympu'), ol ? 'Štyri hry na otázky, letopočty a pojmy z okruhov olympiády. Otvoria sa na celú obrazovku.' : 'Štyri hry o gréckych bohoch. Otvoria sa na celú obrazovku.'), body = root.body;
       body.classList.add('fill'); root.dataset.hub = gid; root.foot.remove();
       function draw() { body.innerHTML = ''; body.appendChild(tiles(open, gid)); }
       root._init = draw; hubs.push({ root: root, draw: draw }); return root;
@@ -299,11 +359,16 @@
       }
     })();
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-    function clear() { timers.forEach(clearTimeout); timers = []; if (current && current.stop) current.stop(); current = null; toastEl.classList.remove('on'); }
+    /* bgBase = pozadie arény, ktoré si hra vypýtala namiesto Olympu (vráti sa pri odchode z hry) */
+    var bgBase = '';
+    function clear() {
+      timers.forEach(clearTimeout); timers = []; if (current && current.stop) current.stop(); current = null; toastEl.classList.remove('on');
+      if (bgBase) { bgBase = ''; arena.classList.remove('rk-on'); if (!arena.hidden) backdrop(); }
+    }
     function toast(html, ms) { toastEl.innerHTML = html; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, ms || 2400); }
     function zap() { if (A.reduce) return; arena.classList.remove('zap'); void arena.offsetWidth; arena.classList.add('zap'); }
     function backdrop() {
-      var bg = $('.ar-bg', arena), tall = arena.clientHeight > arena.clientWidth, id = tall && src('olymp-v') ? 'olymp-v' : 'olymp', v;
+      var bg = $('.ar-bg', arena), tall = arena.clientHeight > arena.clientWidth, base = bgBase || 'olymp', id = tall && src(base + '-v') ? base + '-v' : base, v;
       if (bg.dataset.id !== id) {
         bg.dataset.id = id; bg.innerHTML = src(id) ? '<img src="' + src(id) + '" alt="">' : '';
         var m = K.media[id];
@@ -361,9 +426,10 @@
 
     var MEDAL = ['', 'bronz', 'striebro', 'zlato'];
     var GAMES = [
+      { id: 'rieka', grp: 'ol', name: 'Skok cez rieku času', desc: 'Skákačka po kameňoch: správny je len jeden.', img: 'hra-rieka', run: rieka },
       { id: 'vystup', grp: 'ol', name: 'Výstup na Olymp', desc: 'Dvanásť otázok, tri pochodne. Vystúpiš až na vrchol?', img: 'hra-vystup', run: vystup },
       { id: 'skor', grp: 'ol', name: 'Čo bolo skôr?', desc: 'Dve udalosti. Ktorá sa stala skôr?', img: 'hra-skor', run: skor },
-      { id: 'pojmy', grp: 'ol', name: 'Lovec pojmov', desc: '90 sekúnd: k vysvetleniu nájdi pojem či meno.', img: 'hra-pojmy', run: pojmy },
+      { id: 'pojmy', grp: 'ol', name: 'Lovec pojmov', desc: '90 sekúnd: dejepisné pojmy a osobnosti.', img: 'hra-pojmy', run: pojmy },
       { id: 'pexeso', grp: 'bo', name: 'Pexeso bohov', desc: 'Nájdi dvojicu: boh a jeho znak.', img: 'boh-atena', run: pexeso },
       { id: 'kto', grp: 'bo', name: 'Kto som?', desc: 'Uhádni boha z čo najmenej nápovedí.', img: 'boh-hermes', run: kto },
       { id: 'blesky', grp: 'bo', name: 'Blesky z Olympu', desc: '60 sekúnd, čo najviac správnych odpovedí.', img: 'boh-zeus', run: blesky },
@@ -378,7 +444,7 @@
       var list = GAMES.filter(function (g) { return g.grp === gid; }), box = el('div', 'gh-tiles' + (list.length === 3 ? ' n3' : ''));
       list.forEach(function (g, i) {
         var m = store.get('hra:' + g.id, 0);
-        var bt = el('button', 'gh-tile', '<span class="gh-img">' + pic(g.img, '') + '</span><span class="gh-txt"><b>' + esc(g.name) + '</b><small>' + esc(g.desc) + '</small></span>' + (m ? '<i class="gh-medal m' + m + '">' + MEDAL[m] + '</i>' : ''));
+        var bt = el('button', 'gh-tile ' + g.grp + ' g-' + g.id, '<span class="gh-img">' + pic(g.img, '') + '</span><span class="gh-txt"><b>' + esc(g.name) + '</b><small>' + esc(g.desc) + '</small></span>' + (m ? '<i class="gh-medal m' + m + '">' + MEDAL[m] + '</i>' : ''));
         bt.style.setProperty('--i', i); bt.onclick = function () { Snd.tap(); onPick(g.id); }; box.appendChild(bt);
       });
       return box;
@@ -639,7 +705,7 @@
             var r = rok(it.date); if (!r) return;
             var t = A.plain(it.text).replace(/\s*\([^)]*\)/g, '').replace(/\s+podľa (výpiskov|učebnice)/g, '').replace(/\s+–\s+týmto rokom.*$/, '').replace(/\s+([,;.])/g, '$1').trim(), k = r.p ? norm(t).slice(0, 18) : 'y' + r.y;
             if (!t || seen[k]) return; seen[k] = 1;
-            out.push({ y: r.y, p: r.p, text: cap(t), date: A.plain(it.date).replace(/\s*\([^)]*\)/g, '').trim() });
+            out.push({ y: r.y, p: r.p, text: cap(t), short: it.short || '', date: A.plain(it.date).replace(/\s*\([^)]*\)/g, '').trim() });
           });
         });
       });
@@ -697,13 +763,18 @@
     }
 
     /* ───────── 7. lovec pojmov: vysvetlenie → pojem alebo meno ───────── */
+    /* Pojmy z kapitol, ktoré nie sú dejepisné (všeobecné slová, zemepis, iné vedy) – do Lovca pojmov nejdú.
+       Píšu sa malými písmenami bez diakritiky, tak ako ich vracia norm(). */
+    var VSEOBECNE = ['restaurovat', 'geologia', 'starsie stvrtohory', 'mladsie stvrtohory', 'revolucia', 'komunita', 'obilniny', 'strukoviny', 'tkanie',
+      'hierarchia', 'tazne zviera', 'observatorium', 'kanibalizmus', 'delta', 'reforma', 'zoldnier', 'joga', 'filozofia', 'kompas', 'eurazia',
+      'datumova hranica', 'suezsky prieplav', 'beringov prieliv', 'uzina', 'kridlo', 'tylo', 'teror', 'expanzia', 'idea', 'logika', 'psychologia', 'teoria'];
     function pojmyData(u) {
       var out = [], seen = {};
       /* vysvetlenie nesmie prezradiť odpoveď (porovnávajú sa kmene slov bez diakritiky) */
       function leak(a, c) { var n = norm(c); return norm(a).split(/[^a-z0-9]+/).some(function (w) { return w.length >= 4 && n.indexOf(w.slice(0, Math.max(4, w.length - 2))) >= 0; }); }
       function add(a, c, kind, chid) {
         a = A.plain(a).trim(); c = A.plain(c).trim(); var k = norm(a);
-        if (!a || !c || seen[k] || leak(a, c)) return; seen[k] = 1; out.push({ a: a, clue: cap(c), kind: kind, ch: chid });
+        if (!a || !c || seen[k] || leak(a, c) || (kind === 't' && VSEOBECNE.indexOf(k) >= 0)) return; seen[k] = 1; out.push({ a: a, clue: cap(c), kind: kind, ch: chid });
       }
       inUnit(u).forEach(function (ch) {
         ch.blocks.forEach(function (b) {
@@ -717,7 +788,7 @@
     var SYN = ['eneolit', 'chalkolit', 'medena doba', 'doba medena'];
     function pojmy(g) {
       var T = 90000, over = false, raf = 0;
-      unitMenu(g, 'Lovec pojmov', 'Máš 90 sekúnd. Prečítaj si vysvetlenie a ťukni na pojem alebo meno, ku ktorému patrí. Za chybu strácaš 4 sekundy, za sériu piatich správnych získaš 5 sekúnd navyše.', function (b) { return body_(b); }, start);
+      unitMenu(g, 'Lovec pojmov', 'Máš 90 sekúnd. Prečítaj si vysvetlenie a ťukni na dejepisný pojem alebo osobnosť, ku ktorej patrí. Za chybu strácaš 4 sekundy, za sériu piatich správnych získaš 5 sekúnd navyše.', function (b) { return body_(b); }, start);
       function start(u) {
         var D = pojmyData(u), order = shuffle(D), oi = 0, score = 0, streak = 0, endAt = Date.now() + T, busy = false;
         if (D.length < 8) { hub(); return; }
@@ -739,7 +810,7 @@
         function ask() {
           if (over) return; if (oi >= order.length) { order = shuffle(D); oi = 0; }
           var t = order[oi++], q = $('.bl-q', main), box = $('.bl-opts', main); if (!q) return; busy = false;
-          q.innerHTML = '<div class="pj-kind">' + (t.kind === 'p' ? 'Kto to je?' : 'Aký je to pojem?') + '</div><div class="pj-clue">' + esc(t.clue) + '</div>';
+          q.innerHTML = '<div class="pj-kind">' + (t.kind === 'p' ? 'Kto to je?' : 'Ako sa to volá v dejepise?') + '</div><div class="pj-clue">' + esc(t.clue) + '</div>';
           box.innerHTML = '';
           shuffle([t].concat(wrong(t))).forEach(function (o) {
             var bt = el('button', 'bl-opt pj', '<span>' + esc(o.a) + '</span>'); bt._t = o;
@@ -758,6 +829,191 @@
         ask(); tick();
       }
       return { stop: function () { over = true; cancelAnimationFrame(raf); } };
+    }
+
+    /* ───────── 8. skok cez rieku času: logická skákačka po kameňoch ───────── */
+    /* Tri rieky, každá z iných údajov kapitol: letopočty (bloky dates so skráteným názvom "short"),
+       dvojice (bloky match) a otázky kvízov s krátkymi odpoveďami. V rade je vždy jeden správny kameň. */
+    function dot(t) { return esc(String(t).replace(/[.\s]+$/, '')) + '.'; }
+    function ferT(a, b) { var d = Math.abs(a.y - b.y); return d >= 1 && d > a.p + b.p; }
+    /* reťaz n+1 udalostí idúcich po sebe; ku každému kroku dve udalosti, ktoré boli skôr než tá, na ktorej sa stojí */
+    function rkCas(u, n) {
+      var E = udalosti(u).filter(function (x) { return x.short && x.y <= 476; });   /* len pravek a starovek, nie novoveké objavy */
+      for (var t = 0; t < 500; t++) {
+        var cur = E[Math.floor(Math.random() * E.length)], chain = [cur], rows = [], ok = !!cur;
+        for (var i = 0; i < n && ok; i++) {
+          var later = E.filter(function (x) { return x.y > cur.y && ferT(x, cur); }).sort(function (a, b) { return a.y - b.y; });
+          later = later.slice(0, Math.max(1, Math.min(4, later.length - (n - i - 1))));
+          var early = E.filter(function (x) { return x.y < cur.y && ferT(x, cur) && chain.indexOf(x) < 0; }).sort(function (a, b) { return b.y - a.y; }).slice(0, 6);
+          if (early.length < 2) early = early.concat(chain.filter(function (x) { return x !== cur && ferT(x, cur); }));
+          if (!later.length || early.length < 2) { ok = false; break; }
+          var nx = later[Math.floor(Math.random() * later.length)], cu = cur;
+          rows.push({
+            task: 'Stojíš na udalosti <b>' + esc(cu.short) + '</b> (' + esc(cu.date) + '). Skoč na to, čo bolo <b>neskôr</b>.',
+            note: '<b>' + esc(nx.short) + '</b>: ' + dot(nx.date),
+            stones: shuffle([{ label: nx.short, ok: true, info: nx.date, e: nx }].concat(shuffle(early).slice(0, 2).map(function (w) { return { label: w.short, info: w.date, bad: '<b>' + esc(w.short) + '</b> – to bolo skôr: ' + dot(w.date) }; })))
+          });
+          chain.push(nx); cur = nx;
+        }
+        if (ok) return { rows: rows, start: chain[0].short, startInfo: chain[0].date, chain: chain };
+      }
+      return null;
+    }
+    function rkPary(u, n) {
+      var all = [];
+      inUnit(u).forEach(function (ch) { ch.blocks.forEach(function (b) { if (b.t === 'match' && !b.nad && b.pairs && b.pairs.length >= 3) b.pairs.forEach(function (p) { all.push({ p: p, b: b }); }); }); });
+      var rows = [], per = {};
+      shuffle(all).forEach(function (x) {
+        var k = all.indexOf(x), bi = x.b.pairs[0][0]; if (rows.length >= n || (per[bi] || 0) >= 2) return; per[bi] = (per[bi] || 0) + 1;
+        var a = A.plain(x.p[0]), bb = A.plain(x.p[1]);
+        rows.push({
+          task: 'Ktorý kameň k tomu patrí? <b>' + esc(cap(bb)) + '</b>',
+          note: '<b>' + esc(cap(a)) + '</b>: ' + dot(bb),
+          stones: shuffle([{ label: a, ok: true }].concat(shuffle(x.b.pairs.filter(function (q) { return q !== x.p; })).slice(0, 2).map(function (q) { return { label: A.plain(q[0]), bad: '<b>' + esc(cap(A.plain(q[0]))) + '</b> – to je niečo iné: ' + dot(A.plain(q[1])) }; })))
+        });
+      });
+      return rows.length >= n ? { rows: rows } : null;
+    }
+    function rkOtazky(u, n) {
+      var L = 34, rows = [];
+      shuffle(poolQ(u)).forEach(function (q) {
+        if (rows.length >= n) return;
+        var okT = A.plain(q.options[q.answer]), bad = q.options.filter(function (o, k) { return k !== q.answer && A.plain(o).length <= L; });
+        if (okT.length > L || bad.length < 2 || A.plain(q.q).length > 120) return;
+        rows.push({
+          task: A.fmt(q.q), note: '<b>Správne.</b> ' + (q.why ? A.fmt(q.why) : ''),
+          stones: shuffle([{ label: okT, ok: true }].concat(shuffle(bad).slice(0, 2).map(function (o) { return { label: A.plain(o), bad: '<b>' + esc(cap(A.plain(o))) + '</b> to nie je. Skús iný kameň.' }; })))
+        });
+      });
+      return rows.length >= n ? { rows: rows } : null;
+    }
+    var RIEKY = [
+      { name: 'Po prúde času', rule: 'Skáč vždy na udalosť, ktorá sa stala neskôr než tá, na ktorej stojíš.', make: rkCas },
+      { name: 'Čo k čomu patrí', rule: 'Hore je nápoveď. Skoč na kameň, ktorý k nej patrí.', make: rkPary },
+      { name: 'Otázky z olympiády', rule: 'Prečítaj si otázku a skoč na správnu odpoveď.', make: rkOtazky }
+    ];
+    function rieka(g) {
+      var N = 6, COLS = [17.5, 50, 82.5], over = false;
+      function riek(b) { return b + (b === 1 ? ' rieka' : b > 1 && b < 5 ? ' rieky' : ' riek'); }
+      unitMenu(g, 'Skok cez rieku času', 'Tri rieky, na každej šesť skokov po kameňoch. V každom rade je len jeden správny kameň. Zlý sa potopí a zhasne ti jeden z troch vencov; na každom brehu sa jeden vráti. Raz za rieku ti poradí delfín.', riek, start);
+      function start(u) {
+        var plan = RIEKY.map(function (R) { return { R: R, d: R.make(u, N) }; }).filter(function (x) { return x.d; });
+        if (!plan.length) { hub(); return; }
+        var ri = 0, r = 0, lives = 3, miss = 0, done = 0, help = 1, busy = true, D = null, geo = {}, at = null;
+        bgBase = 'rieka'; arena.classList.add('rk-on'); backdrop();
+        main.innerHTML = '<div class="rk"><div class="rk-banner"><div class="ar-sub rk-step"></div><div class="rk-task"></div><div class="rk-note"></div></div>' +
+          '<div class="rk-board"><div class="rk-world"></div></div>' +
+          '<div class="rk-foot"><span class="rk-lives" role="img"></span><button class="ar-btn ghost rk-help"></button></div></div>';
+        var board = $('.rk-board', main), world = $('.rk-world', main), taskEl = $('.rk-task', main), noteEl = $('.rk-note', main), stepEl = $('.rk-step', main), livesEl = $('.rk-lives', main), helpBt = $('.rk-help', main);
+        var hero = el('div', 'rk-hero idle', '<span class="rk-hop"><img class="a" src="' + src('rieka-stoj') + '" alt="" draggable="false"><img class="b" src="' + src('rieka-skok') + '" alt="" draggable="false"><img class="c" src="' + src('rieka-jasot') + '" alt="" draggable="false"></span>');
+        function measure() {
+          var bw = board.clientWidth, bh = board.clientHeight; geo.rowH = bh / 2.6; geo.sw = Math.min(bw * 0.32, geo.rowH * 1.3, 190);
+          world.style.fontSize = (geo.sw * 0.124).toFixed(1) + 'px'; hero.style.setProperty('--hop', (geo.rowH * 0.5).toFixed(0) + 'px');
+        }
+        function place(e) {
+          if (e._bank) { e.style.bottom = (e._wr * geo.rowH) + 'px'; e.style.height = (geo.rowH * 1.6) + 'px'; return; }
+          e.style.left = (COLS[e._col] + e._jx) + '%'; e.style.bottom = ((e._wr + 0.1 + e._jy) * geo.rowH) + 'px'; e.style.width = geo.sw + 'px';
+        }
+        function posHero(anim) {
+          hero.style.transition = anim ? 'left .52s linear,bottom .52s linear,opacity .3s' : 'opacity .3s';
+          hero.style.height = (geo.sw * 0.84) + 'px'; hero.style.width = (geo.sw * 0.56) + 'px';
+          $$('.rk-stone.cur', world).forEach(function (x) { x.classList.remove('cur'); }); if (!at._bank) at.classList.add('cur');
+          if (at._bank) { hero.style.left = '50%'; hero.style.bottom = ((at._wr + 0.42) * geo.rowH) + 'px'; }
+          else { hero.style.left = at.style.left; hero.style.bottom = (parseFloat(at.style.bottom) + geo.sw * 0.32) + 'px'; }
+        }
+        function camera(anim) { world.style.transition = anim ? '' : 'none'; world.style.transform = 'translateY(' + (r * geo.rowH).toFixed(1) + 'px)'; if (!anim) { void world.offsetWidth; world.style.transition = ''; } }
+        function layout() { measure(); $$('.rk-stone,.rk-bank', world).forEach(place); if (at) posHero(false); camera(false); }
+        function label(bt, withInfo) {
+          var s = bt._s, lab = $('.rk-lab', bt), n = (s.label || '').length; if (!s.label) return;
+          lab.className = 'rk-lab' + (n > 24 ? ' l3' : n > 14 ? ' l2' : '') + (withInfo && s.info ? ' inf' : '');
+          lab.innerHTML = '<span>' + esc(s.label) + '</span>' + (withInfo && s.info ? '<small>' + esc(s.info) + '</small>' : '');
+        }
+        function mkStone(wr, col, s) {
+          var bt = el('button', 'rk-stone', '<span class="rk-in"><img src="' + src('rieka-kamen') + '" alt="" draggable="false"><span class="rk-lab"></span></span>');
+          bt._wr = wr; bt._col = col; bt._s = s || {}; bt._jx = (Math.random() - 0.5) * 2.4; bt._jy = (Math.random() - 0.5) * 0.14;
+          bt.style.zIndex = String(100 - wr); bt.style.setProperty('--d', (-Math.random() * 3.6).toFixed(2) + 's'); bt.tabIndex = -1;
+          bt.onclick = function () { pick(bt); }; world.appendChild(bt); place(bt); return bt;
+        }
+        function mkRow(i, far) {      /* i = poradie otázky; jej kamene ležia vo svete v rade i + 1 */
+          if (i >= N) { var b = el('div', 'rk-bank', '<span>Druhý breh</span>'); b._bank = true; b._wr = N + 1; world.appendChild(b); place(b); return; }
+          D.rows[i].stones.forEach(function (s, c) { var bt = mkStone(i + 1, c, s); bt._row = i; if (far) bt.classList.add('far'); else { label(bt); bt.classList.add('on'); bt.tabIndex = 0; } });
+        }
+        function ring(bt) {
+          ['', ' b'].forEach(function (c) { var i = el('i', 'rk-ring' + c); i.style.left = bt.style.left; i.style.bottom = (parseFloat(bt.style.bottom) + geo.sw * 0.08) + 'px'; i.style.width = (geo.sw * 1.15) + 'px'; world.appendChild(i); later(function () { i.remove(); }, 1200); });
+        }
+        function status() {
+          stepEl.textContent = 'Rieka ' + (ri + 1) + ' z ' + plan.length + ' · ' + plan[ri].R.name + ' · skok ' + Math.min(r + 1, N) + ' z ' + N;
+          hud.textContent = 'rieka ' + (ri + 1) + ' / ' + plan.length;
+          livesEl.innerHTML = ''; for (var j = 0; j < 3; j++) livesEl.appendChild(el('i', j < lives ? '' : 'off')); livesEl.setAttribute('aria-label', 'Vence: ' + lives);
+          helpBt.textContent = 'Delfín poradí · ' + help + '×'; helpBt.hidden = !help;
+        }
+        function say(html, bad) { noteEl.innerHTML = html || ''; noteEl.classList.toggle('bad', !!bad); }
+        function task() { taskEl.innerHTML = D.rows[r].task; status(); busy = false; }
+        function river() {
+          D = plan[ri].d; r = 0; help = 1; world.innerHTML = ''; world.appendChild(hero); hero.className = 'rk-hero idle';
+          measure(); at = mkStone(0, 1, { label: D.start, info: D.startInfo }); if (D.start) label(at, true); at.classList.add('safe');
+          mkRow(0, false); mkRow(1, true); posHero(false); camera(false); say(plan[ri].R.rule); task();
+        }
+        function jump(to, cb) {
+          at = to; hero.classList.remove('idle'); hero.classList.add('air'); posHero(true);
+          later(function () { hero.classList.remove('air'); hero.classList.add('idle'); if (!to._bank) { to.classList.remove('land'); void to.offsetWidth; to.classList.add('land'); ring(to); } cb(); }, 520);
+        }
+        function pick(bt) {
+          if (busy || over || !bt.classList.contains('on') || bt._row !== r) return; busy = true; Snd.tap();
+          var prev = at, s = bt._s; $$('.rk-stone.hint', world).forEach(function (x) { x.classList.remove('hint'); });
+          jump(bt, function () {
+            if (s.ok) {
+              Snd.ok(); bt.classList.add('safe'); say(D.rows[r].note);
+              $$('.rk-stone', world).forEach(function (x) { if (x._row === r) { x.classList.remove('on'); x.tabIndex = -1; label(x, true); if (x !== bt) x.classList.add('off'); } });
+              later(function () { r++; advance(); }, 750);
+            } else {
+              Snd.bad(); lives--; miss++; label(bt, true); say(s.bad, true);
+              later(function () { bt.classList.remove('land'); bt.classList.add('sink'); hero.classList.add('fall'); ring(bt); }, 420);
+              later(function () {
+                bt.remove(); at = prev; posHero(false); hero.classList.remove('fall'); hero.classList.add('back'); status();
+                later(function () { hero.classList.remove('back'); }, 520);
+                if (lives <= 0) later(end, 700); else busy = false;
+              }, 1250);
+            }
+          });
+        }
+        function advance() {
+          camera(true);
+          later(function () { $$('.rk-stone', world).forEach(function (x) { if (x._wr < r) x.remove(); }); }, 720);
+          if (r >= N) {     /* posledný kameň: ešte skok na breh */
+            later(function () {
+              var bank = $('.rk-bank', world); hero.classList.remove('idle');
+              jump(bank, function () { hero.classList.remove('idle'); hero.classList.add('joy'); done++; lives = Math.min(3, lives + 1); status(); burst(); Snd.fanfare(); later(shore, 1300); });
+            }, 760);
+            return;
+          }
+          $$('.rk-stone.far', world).forEach(function (x) { x.classList.remove('far'); x.classList.add('on'); x.tabIndex = 0; label(x); });
+          mkRow(r + 1, true); task();
+        }
+        function shore() {
+          if (over) return; if (ri + 1 >= plan.length) { end(); return; }
+          var nx = plan[ri + 1].R, rec = D.chain ? '<ol class="rk-path">' + D.chain.map(function (e) { return '<li><i>' + esc(e.date) + '</i><span>' + esc(e.short) + '</span></li>'; }).join('') + '</ol>' : '';
+          var p = el('div', 'rk-panel', '<div class="ar-sub">Rieka ' + (ri + 1) + ' z ' + plan.length + ' je za tebou</div><h3>' + (D.chain ? 'Tvoja cesta časom' : 'Si na brehu!') + '</h3>' + rec +
+            '<p>Ďalšia rieka: <b>' + esc(nx.name) + '</b>. ' + esc(nx.rule) + '</p><button class="ar-btn">Ďalšia rieka ›</button>');
+          board.appendChild(p); $('button', p).onclick = function () { Snd.tap(); p.remove(); ri++; river(); };
+        }
+        helpBt.onclick = function () {
+          if (busy || over || !help) return; help--; Snd.tap(); status();
+          $$('.rk-stone.on', world).forEach(function (x) { if (x._row === r && x._s.ok) x.classList.add('hint'); });
+        };
+        function end() {
+          if (over) return; over = true;
+          var all = done >= plan.length, rank = all ? (miss <= 1 ? 3 : 2) : done >= 2 ? 1 : 0, key = 'hra:rieka:' + u.id, best = Math.max(done, store.get(key, 0)); store.set(key, best);
+          finish(g, {
+            rank: rank, big: all ? 'Všetky rieky sú za tebou!' : riek(done) + ' z ' + plan.length,
+            text: all ? (miss ? 'Prešla si na druhý breh. Počet potopených kameňov: ' + miss + '.' : 'Ani jeden kameň sa nepotopil!') : 'Vence zhasli na rieke „' + esc(plan[ri].R.name) + '“. Skús to znova, kamene budú iné.',
+            sub: esc(u.name) + ' · zlato: tri rieky najviac s jednou chybou · bronz: dve rieky'
+          });
+        }
+        current = { fit: layout, stop: function () { over = true; } };
+        river();
+      }
+      return { stop: function () { over = true; } };
     }
 
     K.hry = { open: open, close: close, play: play };

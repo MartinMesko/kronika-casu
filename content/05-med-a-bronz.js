@@ -94,13 +94,13 @@ KNIHA.add({
     {"t": "fact", "title": "Tip na olympiádu", "text": "Učebnica radí dobu medenú a bronzovú už do **staroveku** – na Oriente vtedy vznikali štáty a písmo. Výpisky hovoria o dobe bronzovej na Slovensku ako o **mladšom praveku**, lebo u nás sa ešte nepísalo. Stretnúť môžeš oboje."},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 5000 pred Kr.", "text": "ľudia začínajú využívať meď (údaj z výpiskov)"},
-      {"date": "okolo 3500 pred Kr.", "text": "začiatok doby medenej – eneolitu; z tohto času sú aj najstaršie kolesá"},
+      {"date": "okolo 5000 pred Kr.", "short": "Prvé využitie medi", "text": "ľudia začínajú využívať meď (údaj z výpiskov)"},
+      {"date": "okolo 3500 pred Kr.", "short": "Začiatok medenej doby", "text": "začiatok doby medenej – eneolitu; z tohto času sú aj najstaršie kolesá"},
       {"date": "okolo 3300 – 3150 pred Kr.", "text": "v Alpách žije Ötzi"},
-      {"date": "okolo 3200 pred Kr.", "text": "v severozápadnej Európe sa začínajú stavať megality"},
-      {"date": "okolo 2000 pred Kr.", "text": "koniec doby medenej, začiatok doby bronzovej"},
-      {"date": "okolo 800 pred Kr.", "text": "koniec doby bronzovej (výpisky uvádzajú 750 pred Kr.), začiatok doby železnej"},
-      {"date": "19. 9. 1991", "text": "objav Ötziho tela v talianskych Alpách"}
+      {"date": "okolo 3200 pred Kr.", "short": "Prvé megality", "text": "v severozápadnej Európe sa začínajú stavať megality"},
+      {"date": "okolo 2000 pred Kr.", "short": "Začiatok bronzovej doby", "text": "koniec doby medenej, začiatok doby bronzovej"},
+      {"date": "okolo 800 pred Kr.", "short": "Začiatok železnej doby", "text": "koniec doby bronzovej (výpisky uvádzajú 750 pred Kr.), začiatok doby železnej"},
+      {"date": "19. 9. 1991", "short": "Objav Ötziho", "text": "objav Ötziho tela v talianskych Alpách"}
     ]},
     {"t": "remember", "title": "Zapamätaj si", "items": [
       "Doba medená (eneolit, chalkolit) trvala približne 3500 – 2000 pred Kr., doba bronzová približne 2000 – 800 pred Kr.",

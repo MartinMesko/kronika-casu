@@ -99,14 +99,14 @@ KNIHA.add({
     {"t": "p", "text": "Odkiaľ vieme, ako to vtedy vyzeralo? Pomáhajú aj obrazy. Český výtvarník **Zdeněk Burian** úzko spolupracoval s historikmi a archeológmi. Jeho maľby pravekých ľudí a prírody, v ktorej žili, sú krásne a zároveň vedecky pravdivé."},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "pred približne 3 mil. rokov", "text": "začiatok paleolitu – staršej kamennej doby; z tohto času pochádza aj Lucy"},
-      {"date": "pred takmer 30 000 rokmi", "text": "hrob v ruskom Sungire – doklad viery v posmrtný život"},
-      {"date": "pred približne 23 000 rokmi", "text": "Moravianska venuša z mamutieho kla"},
-      {"date": "okolo 8000 pred Kr.", "text": "koniec paleolitu a ľadových dôb, začiatok mezolitu"},
-      {"date": "okolo 6000 pred Kr.", "text": "koniec mezolitu, začína sa neolit"},
-      {"date": "1856", "text": "objav neandertálca v údolí Neandertal v Nemecku"},
-      {"date": "1859", "text": "Charles Darwin uverejnil evolučnú teóriu"},
-      {"date": "1974", "text": "objav kostry Lucy v Hadare"}
+      {"date": "pred približne 3 mil. rokov", "short": "Začiatok paleolitu", "text": "začiatok paleolitu – staršej kamennej doby; z tohto času pochádza aj Lucy"},
+      {"date": "pred takmer 30 000 rokmi", "short": "Hrob v Sungire", "text": "hrob v ruskom Sungire – doklad viery v posmrtný život"},
+      {"date": "pred približne 23 000 rokmi", "short": "Moravianska venuša", "text": "Moravianska venuša z mamutieho kla"},
+      {"date": "okolo 8000 pred Kr.", "short": "Začiatok mezolitu", "text": "koniec paleolitu a ľadových dôb, začiatok mezolitu"},
+      {"date": "okolo 6000 pred Kr.", "short": "Začiatok neolitu", "text": "koniec mezolitu, začína sa neolit"},
+      {"date": "1856", "short": "Objav neandertálca", "text": "objav neandertálca v údolí Neandertal v Nemecku"},
+      {"date": "1859", "short": "Darwinova evolučná teória", "text": "Charles Darwin uverejnil evolučnú teóriu"},
+      {"date": "1974", "short": "Objav kostry Lucy", "text": "objav kostry Lucy v Hadare"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Zdeněk Burian (1905 – 1981)", "role": "český výtvarník", "text": "V spolupráci s vedcami namaľoval vedecky pravdivé obrazy života pravekých ľudí a pravekej prírody."},

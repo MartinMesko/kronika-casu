@@ -92,10 +92,10 @@ KNIHA.add({
     {"t": "p", "text": "Keltskú moc zlomil mocný útok **Rimanov, Germánov a Dákov**. Okolo **prelomu letopočtu** ju úplne rozvrátili. V zošite máš kratšiu verziu: Keltov porazili Rimania a Germáni. Dákov si zapamätaj navyše."},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 2500 pred Kr.", "text": "najstaršie známe železo v Mezopotámii a v Egypte"},
-      {"date": "8. storočie pred Kr. (okolo 800)", "text": "v Európe sa začína železná doba – halštat"},
-      {"date": "okolo 400 pred Kr.", "text": "začína sa mladšia železná doba – latén, doba Keltov"},
-      {"date": "okolo prelomu letopočtu", "text": "Rimania, Germáni a Dáci rozvrátili keltskú moc; koniec laténu (v zošite „0“ – rok nula však v letopočte nie je)"}
+      {"date": "okolo 2500 pred Kr.", "short": "Najstaršie známe železo", "text": "najstaršie známe železo v Mezopotámii a v Egypte"},
+      {"date": "8. storočie pred Kr. (okolo 800)", "short": "Začiatok halštatu", "text": "v Európe sa začína železná doba – halštat"},
+      {"date": "okolo 400 pred Kr.", "short": "Začiatok laténu, doba Keltov", "text": "začína sa mladšia železná doba – latén, doba Keltov"},
+      {"date": "okolo prelomu letopočtu", "short": "Koniec keltskej moci", "text": "Rimania, Germáni a Dáci rozvrátili keltskú moc; koniec laténu (v zošite „0“ – rok nula však v letopočte nie je)"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Vercingetorix", "role": "galský náčelník", "text": "Dlho bránil Galiu pred Rimanmi a bojoval proti Cézarovi, ktorý ho v roku 52 pred Kr. porazil pri Alesii."},

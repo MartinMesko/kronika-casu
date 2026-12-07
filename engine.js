@@ -362,7 +362,7 @@
     rowExam.style.setProperty('--era', ERAS.final.color); rowGl.style.setProperty('--era', ERAS.final.color); tf.add(rowExam);
     /* hry na otázky z olympiády (games.js) majú stránku hneď za skúškou */
     var rowHryOl = null;
-    if (W.games && K.olympiada) { rowHryOl = el('button', 'toc-row hry', '<span class="n">ϟ</span><span class="t">Hry na olympiádu – 3 hry</span><span class="d"></span><span class="pg">000</span>'); rowHryOl.style.setProperty('--era', ERAS.final.color); tf.add(rowHryOl); }
+    if (W.games && K.olympiada) { rowHryOl = el('button', 'toc-row hry', '<span class="n">ϟ</span><span class="t">Hry na olympiádu – 4 hry</span><span class="d"></span><span class="pg">000</span>'); rowHryOl.style.setProperty('--era', ERAS.final.color); tf.add(rowHryOl); }
     tf.add(rowGl);
     tocPage = seq.length; seq = seq.concat(tf.done());
 

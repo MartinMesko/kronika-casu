@@ -124,13 +124,13 @@ KNIHA.add({
     ]},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 2500 pred Kr.", "text": "na Kréte vzniká minojská civilizácia (vo výpiskoch: asi pred 4 500 rokmi)"},
-      {"date": "okolo 2000 pred Kr.", "text": "do Grécka prenikajú prvé grécke kmene – Achájci"},
-      {"date": "okolo 1450 pred Kr.", "text": "zemetrasenie ničí krétske mestá a paláce; Mykénčania útočia na Krétu"},
-      {"date": "okolo 1200 pred Kr.", "text": "trójska vojna; končí sa Grécko bájí a povestí"},
+      {"date": "okolo 2500 pred Kr.", "short": "Vznik minojskej civilizácie", "text": "na Kréte vzniká minojská civilizácia (vo výpiskoch: asi pred 4 500 rokmi)"},
+      {"date": "okolo 2000 pred Kr.", "short": "Príchod Achájcov", "text": "do Grécka prenikajú prvé grécke kmene – Achájci"},
+      {"date": "okolo 1450 pred Kr.", "short": "Zánik krétskych palácov", "text": "zemetrasenie ničí krétske mestá a paláce; Mykénčania útočia na Krétu"},
+      {"date": "okolo 1200 pred Kr.", "short": "Trójska vojna", "text": "trójska vojna; končí sa Grécko bájí a povestí"},
       {"date": "1200 – 800 pred Kr.", "text": "obdobie temna, príchod Dórov so železnými zbraňami"},
-      {"date": "okolo 800 pred Kr.", "text": "žije Homér; začína sa veľká grécka kolonizácia"},
-      {"date": "146 pred Kr.", "text": "zánik samostatného Grécka, stáva sa súčasťou Rímskej ríše"}
+      {"date": "okolo 800 pred Kr.", "short": "Žije Homér", "text": "žije Homér; začína sa veľká grécka kolonizácia"},
+      {"date": "146 pred Kr.", "short": "Grécko pripadlo Rímu", "text": "zánik samostatného Grécka, stáva sa súčasťou Rímskej ríše"}
     ]},
     {"t": "people", "title": "Osobnosti a hrdinovia povestí", "items": [
       {"name": "Homér", "role": "slepý grécky básnik", "text": "Žil okolo roku 800 pred Kr. a v eposoch Ilias a Odysea opísal trójsku vojnu."},

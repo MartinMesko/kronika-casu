@@ -141,14 +141,14 @@ KNIHA.add({
     {"t": "fact", "title": "Pozor, chyták", "text": "V zošite sú Táles a Pytagoras zapísaní ako „aténski matematici“. Boli to Gréci, nie však Aténčania. Táles pochádzal z mesta **Milétos** v Malej Ázii a Pytagoras z ostrova **Samos**."},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 800 pred Kr.", "text": "koniec obdobia temna, vznik mestských štátov (Atény, Sparta)"},
-      {"date": "776 pred Kr.", "text": "prvé olympijské hry v Olympii, začiatok gréckeho kalendára"},
-      {"date": "621 pred Kr.", "text": "Drakón spísal a zverejnil aténske zákony (výpisky: 624 pred Kr.)"},
-      {"date": "594 pred Kr.", "text": "Solónove reformy – štyri majetkové triedy, zrušenie dlžného otroctva"},
-      {"date": "okolo 560 pred Kr.", "text": "moci v Aténach sa zmocnil tyran Peisistratos"},
-      {"date": "510 pred Kr.", "text": "koniec tyranie, Kleistenes kladie základy demokracie"},
-      {"date": "1896", "text": "prvé novoveké letné olympijské hry v Aténach"},
-      {"date": "1924", "text": "prvé zimné olympijské hry"}
+      {"date": "okolo 800 pred Kr.", "short": "Vznik mestských štátov", "text": "koniec obdobia temna, vznik mestských štátov (Atény, Sparta)"},
+      {"date": "776 pred Kr.", "short": "Prvé olympijské hry", "text": "prvé olympijské hry v Olympii, začiatok gréckeho kalendára"},
+      {"date": "621 pred Kr.", "short": "Drakónove zákony", "text": "Drakón spísal a zverejnil aténske zákony (výpisky: 624 pred Kr.)"},
+      {"date": "594 pred Kr.", "short": "Solónove reformy", "text": "Solónove reformy – štyri majetkové triedy, zrušenie dlžného otroctva"},
+      {"date": "okolo 560 pred Kr.", "short": "Tyran Peisistratos", "text": "moci v Aténach sa zmocnil tyran Peisistratos"},
+      {"date": "510 pred Kr.", "short": "Kleistenes a demokracia", "text": "koniec tyranie, Kleistenes kladie základy demokracie"},
+      {"date": "1896", "short": "Novoveké olympijské hry", "text": "prvé novoveké letné olympijské hry v Aténach"},
+      {"date": "1924", "short": "Prvé zimné olympijské hry", "text": "prvé zimné olympijské hry"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Lykurgos", "role": "bájny spartský zákonodarca", "text": "Podľa povesti dal Sparte zákony a rozdelil pôdu rovným dielom medzi plnoprávnych občanov."},

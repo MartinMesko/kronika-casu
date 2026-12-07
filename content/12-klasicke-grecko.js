@@ -108,18 +108,18 @@ KNIHA.add({
     ]},
 
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 500 pred Kr.", "text": "vzbura maloázijských Grékov proti Peržanom, pomáhajú im Aténčania"},
-      {"date": "492 pred Kr.", "text": "začiatok grécko-perzských vojen podľa výpiskov"},
-      {"date": "490 pred Kr.", "text": "bitka pri Maratóne – víťazstvo Grékov (Miltiades)"},
-      {"date": "480 pred Kr.", "text": "Termopyly (Leonidas), vyplienenie Atén, námorná bitka pri Salamíne (Temistokles)"},
-      {"date": "479 pred Kr.", "text": "bitka pri Platajach – definitívna porážka Peržanov"},
-      {"date": "478 pred Kr.", "text": "vznik Aténskeho námorného spolku"},
-      {"date": "449 pred Kr.", "text": "Kalliov mier medzi Grékmi a Peržanmi"},
+      {"date": "okolo 500 pred Kr.", "short": "Vzbura Grékov v Malej Ázii", "text": "vzbura maloázijských Grékov proti Peržanom, pomáhajú im Aténčania"},
+      {"date": "492 pred Kr.", "short": "Začiatok vojen s Peržanmi", "text": "začiatok grécko-perzských vojen podľa výpiskov"},
+      {"date": "490 pred Kr.", "short": "Bitka pri Maratóne", "text": "bitka pri Maratóne – víťazstvo Grékov (Miltiades)"},
+      {"date": "480 pred Kr.", "short": "Termopyly a Salamína", "text": "Termopyly (Leonidas), vyplienenie Atén, námorná bitka pri Salamíne (Temistokles)"},
+      {"date": "479 pred Kr.", "short": "Bitka pri Platajach", "text": "bitka pri Platajach – definitívna porážka Peržanov"},
+      {"date": "478 pred Kr.", "short": "Aténsky námorný spolok", "text": "vznik Aténskeho námorného spolku"},
+      {"date": "449 pred Kr.", "short": "Kalliov mier", "text": "Kalliov mier medzi Grékmi a Peržanmi"},
       {"date": "443 – 429 pred Kr.", "text": "Perikles opakovane zvolený za prvého stratéga"},
-      {"date": "431 pred Kr.", "text": "začiatok peloponézskej vojny (učebnica a výpisky: 434 pred Kr.)"},
-      {"date": "429 pred Kr.", "text": "Perikles zomiera v obliehaných Aténach na mor"},
-      {"date": "404 pred Kr.", "text": "koniec peloponézskej vojny, víťazstvo Sparty, vláda 30 tyranov"},
-      {"date": "338 pred Kr.", "text": "koniec klasického obdobia Grécka"}
+      {"date": "431 pred Kr.", "short": "Začiatok peloponézskej vojny", "text": "začiatok peloponézskej vojny (učebnica a výpisky: 434 pred Kr.)"},
+      {"date": "429 pred Kr.", "short": "Smrť Perikla", "text": "Perikles zomiera v obliehaných Aténach na mor"},
+      {"date": "404 pred Kr.", "short": "Koniec peloponézskej vojny", "text": "koniec peloponézskej vojny, víťazstvo Sparty, vláda 30 tyranov"},
+      {"date": "338 pred Kr.", "short": "Vznik Korintského spolku", "text": "koniec klasického obdobia Grécka"}
     ]},
     {"t": "people", "title": "Osobnosti grécko-perzských vojen", "items": [
       {"name": "Kýros Veľký", "role": "zakladateľ Perzskej ríše", "text": "Vytvoril ríšu, ktorá sa stala najväčším nepriateľom Grékov."},

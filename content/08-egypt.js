@@ -119,14 +119,14 @@ KNIHA.add({
       "Egypt dobyli Peržania"
     ]},
     {"t": "dates", "title": "Dôležité letopočty", "items": [
-      {"date": "okolo 3000 pred Kr.", "text": "Meni zjednotil Horný a Dolný Egypt (výpisky uvádzajú okolo 3100 pred Kr.)"},
-      {"date": "3. tisícročie pred Kr.", "text": "Stará ríša, stavba pyramíd v Gíze"},
-      {"date": "14. storočie pred Kr.", "text": "Amenhotep IV. zavádza kult jediného boha Atona"},
-      {"date": "1274 pred Kr.", "text": "bitka pri Kadeši medzi Egypťanmi a Chetitmi, skončila sa nerozhodne"},
-      {"date": "1258 pred Kr.", "text": "mierová zmluva Ramzesa II. a chetitského kráľa Chattušiliša"},
-      {"date": "okolo 1200 pred Kr.", "text": "morské národy zničili Chetitov, moc Egypta slabne"},
-      {"date": "525 pred Kr.", "text": "Egypt dobyli Peržania (rok učebnica neuvádza, píše len o porážke a dlhej okupácii)"},
-      {"date": "30 pred Kr.", "text": "Egypt sa stal súčasťou Rímskej ríše; koniec obdobia podľa tabuľky v učebnici"}
+      {"date": "okolo 3000 pred Kr.", "short": "Meni zjednotil Egypt", "text": "Meni zjednotil Horný a Dolný Egypt (výpisky uvádzajú okolo 3100 pred Kr.)"},
+      {"date": "3. tisícročie pred Kr.", "short": "Stavba pyramíd v Gíze", "text": "Stará ríša, stavba pyramíd v Gíze"},
+      {"date": "14. storočie pred Kr.", "short": "Amenhotep IV. a boh Aton", "text": "Amenhotep IV. zavádza kult jediného boha Atona"},
+      {"date": "1274 pred Kr.", "short": "Bitka pri Kadeši", "text": "bitka pri Kadeši medzi Egypťanmi a Chetitmi, skončila sa nerozhodne"},
+      {"date": "1258 pred Kr.", "short": "Mier Egypťanov a Chetitov", "text": "mierová zmluva Ramzesa II. a chetitského kráľa Chattušiliša"},
+      {"date": "okolo 1200 pred Kr.", "short": "Vpád morských národov", "text": "morské národy zničili Chetitov, moc Egypta slabne"},
+      {"date": "525 pred Kr.", "short": "Peržania dobyli Egypt", "text": "Egypt dobyli Peržania (rok učebnica neuvádza, píše len o porážke a dlhej okupácii)"},
+      {"date": "30 pred Kr.", "short": "Egypt pripadol Rímu", "text": "Egypt sa stal súčasťou Rímskej ríše; koniec obdobia podľa tabuľky v učebnici"}
     ]},
     {"t": "people", "title": "Osobnosti", "items": [
       {"name": "Meni", "role": "vládca Horného Egypta", "text": "Okolo roku 3000 pred Kr. násilím zjednotil Horný a Dolný Egypt a postavil hlavné mesto Memfis."},

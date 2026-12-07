@@ -92,7 +92,7 @@ KNIHA.add({
       "Hermes – **Merkúr**, Dionýzos – **Bakchus**"
     ]},
     {"t": "p", "text": "Rímske mená bohov stretávaš dodnes. Nesú ich planéty **Merkúr, Venuša, Mars, Jupiter** a **Neptún**. Saturn je rímske meno Krona a Urán pripomína Urana. Mesiac **marec** dostal meno po Marsovi. Z mena Vulkán je slovo vulkán, teda sopka, a z mena Ceres slovo cereálie – obilniny."},
-    {"t": "match", "title": "Grék a Riman", "prompt": "Spoj grécke meno boha s rímskym", "pairs": [
+    {"t": "match", "nad": true, "title": "Grék a Riman", "prompt": "Spoj grécke meno boha s rímskym", "pairs": [
       ["Poseidón", "Neptún"],
       ["Aténa", "Minerva"],
       ["Artemis", "Diana"],

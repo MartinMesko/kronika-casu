@@ -500,7 +500,7 @@ KNIHA.add({
           "text": "sťahovanie národov"
         },
         {
-          "date": "476",
+          "date": "476", "short": "Koniec staroveku",
           "text": "koniec staroveku"
         }
       ]
